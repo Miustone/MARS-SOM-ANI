@@ -1,6 +1,6 @@
 {
   "name": "MARS-SOM-ANI Repository",
-  "last_update": 1765642080000,
+  "last_update": 1797178980970,
   "modules": [
     {
       "id": "mars_som_ani",
@@ -37,7 +37,7 @@
         "arm64-v8a",
         "armeabi-v7a"
       ],
-      "last_update": 1765642080000
+      "last_update": 1797178980970
     }
   ]
 }
