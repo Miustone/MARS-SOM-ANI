@@ -1,0 +1,43 @@
+{
+  "name": "MARS-SOM-ANI Repository",
+  "last_update": 1765642080000,
+  "modules": [
+    {
+      "id": "mars_som_ani",
+      "name": "MARS-SOM-ANI",
+      "version": "v26.12",
+      "versionCode": 26120,
+      "author": "Miustone",
+      "description": "Miustones Android Restoration Software - Systemless on Memory - AROMA Next Installer (1,412 Universal Props | Audio, Display, Wireless, Camera & Perf)",
+      "zipUrl": "https://github.com/Miustone/MARS-SOM-ANI/releases/latest/download/MARS-SOM-ANI.zip",
+      "changelog": "https://raw.githubusercontent.com/Miustone/MARS-SOM-ANI/main/CHANGELOG.md",
+      "readme": "https://raw.githubusercontent.com/Miustone/MARS-SOM-ANI/main/README.md",
+      "category": "System & Performance",
+      "tags": [
+        "ani",
+        "aroma-next",
+        "systemless",
+        "props",
+        "audio",
+        "spatial-audio",
+        "le-audio",
+        "display",
+        "vulkan",
+        "performance"
+      ],
+      "require": [
+        "ani",
+        "magisk",
+        "kernelsu",
+        "apatch"
+      ],
+      "minApi": 29,
+      "maxApi": 37,
+      "arch": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "last_update": 1765642080000
+    }
+  ]
+}

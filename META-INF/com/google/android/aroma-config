@@ -1,0 +1,183 @@
+# ==============================================================================
+# MARS-SOM-ANI - AROMA-Next-Installer (ANI) Configuration
+# Miustones Android Restoration Software - Systemless on Memory - AROMA Next
+# Compatible with ANI Studio (studio.html), BOOTMODE=0 (Recovery) & BOOTMODE=1
+# ==============================================================================
+
+ini_set("rom_name",             "MARS-SOM-ANI");
+ini_set("rom_version",          "v26.12");
+ini_set("rom_author",           "Miustone");
+ini_set("rom_device",           "Universal Android 10-17+ (Magisk / KSU / APatch)");
+ini_set("rom_date",             "2026-12-13");
+
+# ------------------------------------------------------------------------------
+# Welcome Screen
+# ------------------------------------------------------------------------------
+viewbox(
+    "MARS-SOM-ANI v26.12",
+    "<b>Miustones Android Restoration Software</b>\n" +
+    "<i>Systemless on Memory - AROMA Next Installer</i>\n\n" +
+    "Universal, bootloop-safe Android system property suite combining " +
+    "<b>1,412 verified active props</b> and <b>229 documented reference props</b> " +
+    "mined from AOSP/Pixel, LineageOS, Qualcomm CLO, Sony, Xiaomi, OnePlus, " +
+    "Samsung, Nothing, and MediaTek firmwares.\n\n" +
+    "<#selectbg_g>Safety Guarantee:</#>\n" +
+    "  - Zero device, model, or fingerprint spoofing\n" +
+    "  - Zero forced display resolution or DPI overrides\n" +
+    "  - Hardware speaker, thermal, and ADB protections preserved",
+    "@welcome"
+);
+
+# ------------------------------------------------------------------------------
+# Step 1: Installation Mode
+# ------------------------------------------------------------------------------
+selectbox(
+    "Installation Mode",
+    "Choose how MARS-SOM-ANI should apply its property suite:",
+    "@install",
+    "mode.prop",
+    "Deployment Strategy", "", 2,
+    "Smart Non-Destructive Fill (Recommended)",
+        "Fills only UNSET ROM properties via post-fs-data.sh + safe core optimizations. Preserves all stock OEM calibrations.", 1,
+    "Full Direct Systemless Injection",
+        "Loads all 1,412 active properties directly through system.prop (overrides existing defaults).", 0,
+    "Custom Category Builder",
+        "Hand-pick individual feature modules, GPU renderer, volume steps, and optional visual tweaks.", 0,
+    "Launch ANF Filemanager / Rescue Toolkit",
+        "Open AROMA-Next-Filemanager to inspect /data/adb/modules, edit props, or recover from issues.", 0
+);
+
+if prop("mode.prop", "selected.1") == "4" then
+    filemanager("/data/adb/modules");
+    exit("");
+endif;
+
+# ------------------------------------------------------------------------------
+# Step 2: Custom Category Builder (Only shown in Mode 3)
+# ------------------------------------------------------------------------------
+if prop("mode.prop", "selected.1") == "3" then
+    selectbox(
+        "Custom Injection Method",
+        "Choose how your selected categories should be applied:",
+        "@customize",
+        "custom_method.prop",
+        "Injection Backend", "", 2,
+        "Smart Non-Destructive Fill (Recommended)",
+            "Only fills unset properties in your ROM + applies chosen overrides.", 1,
+        "Direct system.prop Injection",
+            "Writes selected categories directly into module system.prop.", 0
+    );
+
+    checkbox(
+        "Feature Modules (1/2)",
+        "Select Audio, Wireless, Display, Media, and Camera prop packs:",
+        "@apps",
+        "categories_a.prop",
+        "Multimedia, Connectivity & Visuals", "", 2,
+        "01. Audio Core, AAudio, Offload, Fluence & Spatial (276)",
+            "Hi-Res 24/32-bit offload, Spatial Audio head-tracking, USB-DAC & AudioFlinger tuning.", 1,
+        "02. Audio Volume, Safe-Media & OEM DSP Flags (78)",
+            "Disables EU safe-media throttling, fine volume steps, Dolby/Dirac/Sony/Oplus DSP flags.", 1,
+        "03. Bluetooth, LE Audio (Auracast/LC3) & Codecs (101)",
+            "Full LE Audio profiles, aptX Adaptive/Lossless, LDAC, LHDC, Split-A2DP & TWS+.", 1,
+        "04. Display, SurfaceFlinger, Blur & HDR (254)",
+            "Vulkan RenderEngine, ADPF CPU hints, layer caching, AOSP/HyperOS blur, UBWC & HDR10.", 1,
+        "05. Media, Video Codecs (Codec2/AV1) & DRM (45)",
+            "DMA-BUF heaps, HW thumbnails, Widevine cache, HDR10+/Dolby Vision & VIDC tuning.", 1,
+        "06. Camera: HAL3, Aux-Lens Unlock & EIS/OIS (81)",
+            "HAL3, EIS/OIS, MFNR, Ultra HDR, and Aux camera access for GCam & Aperture.", 1
+    );
+
+    checkbox(
+        "Feature Modules (2/2)",
+        "Select Network, Power, ART/Memory, Gaming, UX, and Telemetry packs:",
+        "@apps",
+        "categories_b.prop",
+        "System, Radio, Performance & Overhead", "", 2,
+        "07. Wi-Fi 6E/7, 5G NR, IMS/VoLTE/VoNR & eSIM (150)",
+            "Wi-Fi Aware/MLO, VoLTE/VoWiFi/VoNR, Dual-SIM temp DDS, GPS/LPP & eSIM retention.", 1,
+        "08. Sensors, Doze, Ambient & Power Efficiency (107)",
+            "Full QTI sensor suite, mag-filter, Doze pulse tuning, charger suspend & PASR.", 1,
+        "09. ART / Dex2Oat, LMKD (PSI), ZRAM & FUSE (93)",
+            "FUSE Passthrough, 64-bit 8-thread dex2oat, USAP pool, UFFD-GC & PSI LMKD.", 1,
+        "10. Performance, Gaming, Touch & Scheduling (52)",
+            "Scroll-Opt, gesture fling boost, frame pacing, QSPM & touch/haptic response.", 1,
+        "11. System, UX, Google, Gboard, NFC & OEM (110)",
+            "Predictive Back, Phantom Process Killer disable, Fastbootd, Gboard layout & multiuser.", 1,
+        "12. Logging, Telemetry & Ramdump Reduction (65)",
+            "Disables Perfetto/traced/statsd, IMS/modem/DPM logs & crash ramdumps.", 1
+    );
+endif;
+
+# ------------------------------------------------------------------------------
+# Step 3: Core Tuning & Renderer Selection
+# ------------------------------------------------------------------------------
+selectbox(
+    "GPU & UI Renderer",
+    "Select the HWUI and SurfaceFlinger RenderEngine backend:",
+    "@default",
+    "renderer.prop",
+    "Graphics Backend", "", 2,
+    "Vulkan - skiavk + skiavkthreaded (Recommended)",
+        "Best smoothness and efficiency on modern Adreno 7xx/8xx, Mali-G7xx/Immortalis & Xclipse GPUs.", 1,
+    "OpenGL ES - skiagl + skiaglthreaded (Compatibility)",
+        "Safe fallback if older GPU drivers show glitches or flicker with Vulkan.", 0,
+    "Keep ROM Default (Do Not Override)",
+        "Leaves your ROM's stock HWUI and RenderEngine backend untouched.", 0
+);
+
+selectbox(
+    "Media Volume Steps",
+    "Choose the granularity of the Android media volume slider:",
+    "@default",
+    "volume.prop",
+    "Volume Control Granularity", "", 2,
+    "30 Steps - Default Level 10 (Recommended)",
+        "Balanced fine control without excessive button presses.", 1,
+    "50 Steps - Default Level 15 (Ultra Fine)",
+        "Maximum precision for sensitive IEMs and high-impedance headphones.", 0,
+    "Keep ROM Default",
+        "Does not override stock media volume steps.", 0
+);
+
+checkbox(
+    "Optional Extra Tweaks",
+    "Toggle additional optional system tweaks (all safe and reversible):",
+    "@customize",
+    "extras.prop",
+    "Optional Add-ons", "", 2,
+    "Disable Safe-Media Volume Warning (EU CSD)",
+        "Prevents Android from automatically lowering headphone volume.", 1,
+    "Disable Phantom Process Killer (Android 12+)",
+        "Prevents background kills in Termux, proot/chroot Linux, and heavy CLI tools.", 1,
+    "Disable Bootanimation (Slightly Faster Boot)",
+        "Sets debug.sf.nobootanimation=1 for a minimal black boot screen.", 0,
+    "Force Global Dark Mode (Experimental)",
+        "Sets debug.hwui.force_dark=true (may invert contrast in some legacy apps).", 0
+);
+
+# ------------------------------------------------------------------------------
+# Step 4: Pre-Flash Confirmation
+# ------------------------------------------------------------------------------
+if confirm(
+    "Ready to Install MARS-SOM-ANI",
+    "MARS-SOM-ANI v26.12 is ready to configure your systemless module.\n\n" +
+    "All changes are 100% systemless and can be disabled or removed anytime " +
+    "from Magisk, KernelSU, APatch, or ANF Filemanager.\n\n" +
+    "Proceed with installation?",
+    "@confirm"
+) == "no" then
+    exit("Installation cancelled by user.");
+endif;
+
+# ------------------------------------------------------------------------------
+# Step 5: Install Phase
+# ------------------------------------------------------------------------------
+install(
+    "Installing MARS-SOM-ANI",
+    "Assembling your custom systemless property configuration...",
+    "@install",
+    "MARS-SOM-ANI v26.12 has been installed successfully!\n\n" +
+    "Reboot your device to apply all properties. Use the Module Action button " +
+    "in Magisk / KernelSU / APatch anytime to inspect live prop status."
+);

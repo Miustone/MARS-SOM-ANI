@@ -1,0 +1,1992 @@
+# ==============================================================================
+# MARS-SOM-ANI - MASTER SYSTEM.PROP (MAGISK / KERNELSU / APATCH / ANI)
+# Miustones Android Restoration Software - Systemless on Memory - AROMA Next
+#
+# Base: Cleaned, deduplicated & conflict-free merge of xasp.prop + system.prop
+# Expanded from: AOSP/Pixel (A13-A17), LineageOS 21-24, Qualcomm CLO/QSSI,
+#   Xiaomi HyperOS 1-3, OnePlus/OPPO (Oplus), Sony Xperia, Samsung One UI,
+#   Nothing OS, ASUS ROG, Motorola & MediaTek Dimensity firmware dumps
+#
+# Active Props: 1412 | Commented Reference Props: 229 (+4 Bonus) | Duplicates: 0
+# Zero Device/Fingerprint Spoofing | Bootloop-Safe Universal Profile
+# ==============================================================================
+
+# ==============================================================================
+# 01. AUDIO: AAUDIO, AUDIOFLINGER, OFFLOAD, HI-RES, FLUENCE & SPATIAL (276)
+# ==============================================================================
+aaudio.hw_burst_min_usec=2000
+aaudio.mmap_exclusive_policy=2
+aaudio.mmap_policy=2
+af.fast_track_multiplier=1
+af.resampler.quality=7
+audio.adm.buffering.ms=100
+audio.deep_buffer.media=true
+audio.ds1.metainfo.key=273
+audio.heap.size.multiplier=1
+audio.hifi_rec.concert_gain=-140
+audio.hifi_rec.concert_lcf=0
+audio.hifi_rec.concert_lmt=0
+audio.hifi_rec.normal_gain=0
+audio.hifi_rec.normal_lcf=75
+audio.hifi_rec.normal_lmt=0
+audio.hifi_rec.offset_gain=39
+audio.legacy.postproc=false
+audio.noisy.broadcast.delay=500
+audio.offload.16bit.enable=1
+audio.offload.24bit.enable=1
+audio.offload.32bit.enable=1
+audio.offload.buffer.size.kb=1024
+audio.offload.disable=0
+audio.offload.gapless.enabled=true
+audio.offload.min.duration.secs=10
+audio.offload.multiaac.enable=true
+audio.offload.multiple.enabled=true
+audio.offload.passthrough=false
+audio.offload.pcm.16bit.enable=true
+audio.offload.pcm.24bit.enable=true
+audio.offload.pcm.32bit.enable=true
+audio.offload.pcm.enable=true
+audio.offload.pstimeout.secs=1
+audio.offload.track.enable=true
+audio.offload.video=true
+audio.parser.ip.buffer.size=262144
+audio.pp.asphere.enabled=true
+audio.safx.pbe.enabled=true
+audio.snd_card.open.retries=50
+audio.spatializer.pose_predictor_type=2
+audio.spatializer.prediction_duration_ms=50
+audio.spatializer.priority=1
+audio.sys.mute.latency.factor=2
+audio.sys.noisy.broadcast.delay=500
+audio.sys.offload.pstimeout.secs=1
+audio.sys.routing.latency=0
+audio_hal.period_size=192
+audioflinger.bootsnd=1
+av.debug.disable.pers.cache=false
+av.offload.enable=true
+av.streaming.offload.enable=true
+config.disable_soundtrigger=false
+flac.sw.decoder.16bit.support=true
+flac.sw.decoder.24bit.support=true
+flac.sw.decoder.32bit.support=true
+lpa.encode=true
+lpa.releaselock=true
+lpa.use-stagefright=true
+media.aac_51_output_enabled=true
+media.stagefright.audio.deep=true
+media.stagefright.audio.sink=280
+persist.3rd.speaker.prot.enable=true
+persist.af.fast_track_multiplier=1
+persist.af.resampler.quality=7
+persist.audio.aov=true
+persist.audio.dmb_hifidac=true
+persist.audio.dual_audio=true
+persist.audio.dualmic.config=true
+persist.audio.fluence.audiorec=true
+persist.audio.fluence.mode=endfire
+persist.audio.fluence.speaker=true
+persist.audio.fluence.tmic.enabled=true
+persist.audio.fluence.voicecall=true
+persist.audio.fluence.voicecomm=true
+persist.audio.fluence.voicerec=true
+persist.audio.handset.mic=digital
+persist.audio.heap.size.multiplier=1
+persist.audio.hifi=true
+persist.audio.hifi.int_codec=true
+persist.audio.hifi_adv_support=1
+persist.audio.hifi_dac=true
+persist.audio.hifivoice=true
+persist.audio.hp=true
+persist.audio.lowlatency.rec=true
+persist.audio.mpseek=1
+persist.audio.ns.enabled=true
+persist.audio.nsenabled=true
+persist.audio.ras.enabled=true
+persist.audio.single.mic=0
+persist.audio.stereospeaker=1
+persist.audio.twin_headset=disable
+persist.audio.twin_headset_on=0
+persist.audio.voice.clarity=true
+persist.audio.vr.enable=true
+persist.camera.saf.stablecnt=3
+persist.receiver.as.mic.enable=true
+persist.spkr.cal.duration=0
+persist.sys.bootsound=1
+persist.vendor.audio.ambisonic.auto.profile=true
+persist.vendor.audio.ambisonic.capture=true
+persist.vendor.audio.apptype.multirec.enabled=true
+persist.vendor.audio.auto.scenario=true
+persist.vendor.audio.avs.afe_api_version=2
+persist.vendor.audio.bcl.enabled=true
+persist.vendor.audio.button_jack.profile=volume
+persist.vendor.audio.button_jack.switch=0
+persist.vendor.audio.dualmic.config=endfire
+persist.vendor.audio.fluence.audiorec=true
+persist.vendor.audio.fluence.mode=endfire
+persist.vendor.audio.fluence.speaker=true
+persist.vendor.audio.fluence.tmic.enabled=true
+persist.vendor.audio.fluence.voicecall=true
+persist.vendor.audio.fluence.voicecomm=true
+persist.vendor.audio.fluence.voicerec=true
+persist.vendor.audio.ha_proxy.enabled=true
+persist.vendor.audio.hac.enable=true
+persist.vendor.audio.headset.anc.type=feedback
+persist.vendor.audio.hifi.int_codec=true
+persist.vendor.audio.hw.binder.size_kbyte=1024
+persist.vendor.audio.ll_playback_bargein=true
+persist.vendor.audio.ras.enabled=true
+persist.vendor.audio.voicecall.speaker.stereo=true
+persist.vendor.audio.vr.enable=true
+persist.vendor.audio_hal.dsp_bit_width_enforce_mode=24
+ro.af.client_heap_size_kbyte=7168
+ro.audio.flinger_standbytime_ms=2000
+ro.audio.hifi=true
+ro.audio.ihaladaptervendorextension_enabled=true
+ro.audio.monitorRotation=true
+ro.audio.recording.hd=true
+ro.audio.silent=0
+ro.audio.soundtrigger=sva
+ro.audio.soundtrigger.lowpower=true
+ro.audio.spatializer.headtracking_enabled=true
+ro.audio.spatializer_enabled=true
+ro.audio.usb.period_us=4000
+ro.config.hifi_always_on=true
+ro.config.hifi_enhance_support=1
+ro.config.hw_music_lp=true
+ro.config.speaker_amp=1
+ro.oplus.audio.effect.type=dolby
+ro.oplus.audio.spatial_audio.support=true
+ro.qc.sdk.audio.fluencetype=fluence
+ro.qc.sdk.audio.ssr=true
+ro.vendor.audio.camera.sound.support=true
+ro.vendor.audio.dual_audio.support=true
+ro.vendor.audio.hifi.support=true
+ro.vendor.audio.multiscene.record.support=true
+ro.vendor.audio.recording.stereo=true
+ro.vendor.audio.ring.filter=true
+ro.vendor.audio.sdk.fluencetype=fluence
+ro.vendor.audio.sdk.ssr=true
+ro.vendor.audio.sos=true
+ro.vendor.audio.soundfx.spatial=true
+ro.vendor.audio.soundfx.type=mi
+ro.vendor.audio.soundfx.usb=true
+ro.vendor.audio.soundtrigger=sva
+ro.vendor.audio.soundtrigger.cnn.adsp.level=28
+ro.vendor.audio.soundtrigger.cnn.level=28
+ro.vendor.audio.soundtrigger.gmm.adsp.level=50
+ro.vendor.audio.soundtrigger.gmm.level=50
+ro.vendor.audio.soundtrigger.gmm.user.adsp.level=10
+ro.vendor.audio.soundtrigger.gmm.user.level=10
+ro.vendor.audio.soundtrigger.hist.duration=1500
+ro.vendor.audio.soundtrigger.lowpower=true
+ro.vendor.audio.soundtrigger.training.level=50
+ro.vendor.audio.soundtrigger.vop.adsp.level=10
+ro.vendor.audio.soundtrigger.vop.level=10
+ro.vendor.audio.spatializer.lowlatency=true
+ro.vendor.audio.us.proximity=true
+ro.vendor.audio.vocal.enhancement.support=true
+ro.vendor.audio.voice.change.support=true
+ro.vendor.audio.voice.change.youme.support=true
+ro.vendor.audio.voice.volume.boost=manual
+ro.vendor.audio.wt=1
+ro.vendor.display.paper_mode.support=true
+ro.vendor.mtk_audio_alac_support=1
+ro.vendor.mtk_audio_ape_support=1
+ro.vendor.mtk_hifiaudio_support=1
+ro.wallpapers_loc_request_suw=true
+tunnel.audio.encode=true
+tunnel.audiovideo.decode=true
+tunnel.audiovideo.encode=true
+use.qti.sw.alac.decoder=true
+use.qti.sw.ape.decoder=true
+use.voice.path.for.pcm.voip=true
+vendor.audio.adm.buffering.ms=6
+vendor.audio.capture.enforce_legacy_copp_sr=true
+vendor.audio.enable.dp.for.voice=true
+vendor.audio.feature.afe_proxy.enable=true
+vendor.audio.feature.anc_headset.enable=true
+vendor.audio.feature.audiozoom.enable=true
+vendor.audio.feature.auto_hal.enable=true
+vendor.audio.feature.battery_listener.enable=true
+vendor.audio.feature.compr_cap.enable=true
+vendor.audio.feature.compr_voip.enable=true
+vendor.audio.feature.compress_in.enable=true
+vendor.audio.feature.compress_meta_data.enable=true
+vendor.audio.feature.concurrent_capture.enable=true
+vendor.audio.feature.custom_stereo.enable=true
+vendor.audio.feature.deepbuffer_as_primary.enable=false
+vendor.audio.feature.devicestate_listener.enable=true
+vendor.audio.feature.display_port.enable=true
+vendor.audio.feature.dmabuf.cma.memory.enable=false
+vendor.audio.feature.dsm_feedback.enable=true
+vendor.audio.feature.dynamic_ecns.enable=true
+vendor.audio.feature.ext_hw_plugin.enable=true
+vendor.audio.feature.external_dsp.enable=true
+vendor.audio.feature.external_speaker.enable=true
+vendor.audio.feature.external_speaker_tfa.enable=true
+vendor.audio.feature.fluence.enable=true
+vendor.audio.feature.fm.enable=true
+vendor.audio.feature.hdmi_edid.enable=true
+vendor.audio.feature.hdmi_passthrough.enable=true
+vendor.audio.feature.hfp.enable=true
+vendor.audio.feature.hifi_audio.enable=true
+vendor.audio.feature.hifi_offload.enable=true
+vendor.audio.feature.hwdep_cal.enable=true
+vendor.audio.feature.incall_music.enable=true
+vendor.audio.feature.instance_id.enable=true
+vendor.audio.feature.karaoke.enable=true
+vendor.audio.feature.keep_alive.enable=true
+vendor.audio.feature.kpi_optimize.enable=true
+vendor.audio.feature.multi_voice_session.enable=true
+vendor.audio.feature.ras.enable=true
+vendor.audio.feature.record_play_concurency.enable=true
+vendor.audio.feature.snd_mon.enable=true
+vendor.audio.feature.soundtrigger.enable=true
+vendor.audio.feature.src_trkn.enable=true
+vendor.audio.feature.ssrec.enable=true
+vendor.audio.feature.sva.enable=true
+vendor.audio.feature.thermal_listener.enable=true
+vendor.audio.feature.usb_offload.enable=true
+vendor.audio.feature.usb_offload_burst_mode.enable=true
+vendor.audio.feature.usb_offload_sidetone_volume.enable=true
+vendor.audio.feature.vbat.enable=true
+vendor.audio.feature.wsa.enable=true
+vendor.audio.feature.wsa_mode.enable=true
+vendor.audio.flac.sw.decoder.16bit=true
+vendor.audio.flac.sw.decoder.24bit=true
+vendor.audio.flac.sw.decoder.32bit=true
+vendor.audio.hal.boot.timeout.ms=20000
+vendor.audio.hal.output.suspend.enable=true
+vendor.audio.hal.output.suspend.supported=true
+vendor.audio.hw.aac.encoder=true
+vendor.audio.noisy.broadcast.delay=500
+vendor.audio.offload.16bit.enable=true
+vendor.audio.offload.24bit.enable=true
+vendor.audio.offload.32bit.enable=true
+vendor.audio.offload.buffer.size.kb=1024
+vendor.audio.offload.gapless.enabled=true
+vendor.audio.offload.multiaac.enable=true
+vendor.audio.offload.multiple.enabled=true
+vendor.audio.offload.passthrough=false
+vendor.audio.offload.pcm.16bit.enable=true
+vendor.audio.offload.pcm.24bit.enable=true
+vendor.audio.offload.pcm.32bit.enable=true
+vendor.audio.offload.pstimeout.secs=3
+vendor.audio.offload.track.enable=true
+vendor.audio.offload.track.multiple.enabled=true
+vendor.audio.parser.ip.buffer.size=262144
+vendor.audio.record.multiple.enabled=true
+vendor.audio.safx.pbe.enabled=true
+vendor.audio.tunnel.encode=true
+vendor.audio.usb.disable.accessory=false
+vendor.audio.usb.out.period_us=4000
+vendor.audio.use.sw.alac.decoder=true
+vendor.audio.use.sw.ape.decoder=true
+vendor.audio.volume.headset.gain.depcal=true
+vendor.audio_hal.in_period_size=144
+vendor.audio_hal.period_multiplier=3
+vendor.voice.path.for.pcm.voip=true
+voice.conc.fallbackpath=deep-buffer
+voice.playback.conc.disabled=false
+voice.record.conc.disabled=false
+voice.voip.conc.disabled=false
+
+# ==============================================================================
+# 02. AUDIO: VOLUME STEPS, SAFE-MEDIA & OEM DSP / SOUND-FX (78)
+# ==============================================================================
+audio.dolby.ds2.enabled=true
+audio.dolby.ds2.hardbypass=true
+audio.safemedia.csd.force=false
+audio.safemedia.force=false
+audio.sony.effect.use.proxy=true
+com.sonymobile.dseehx_enabled=true
+persist.audio.corefx=1
+persist.audio.dirac.speaker=true
+persist.audio.finemediavolume=1
+persist.audio.k2hd=1
+persist.audio.mysound=1
+persist.audio.soundalive.support=true
+persist.audio.spk_boombox=true
+persist.audio.spk_boombox_melody=true
+persist.audio.uhq.upscaler=1
+persist.audio.uhqa=1
+persist.dirac.acs.controller=qem
+persist.service.360ra.enable=1
+persist.service.clearaudio.enable=1
+persist.service.clearphase.enable=1
+persist.service.dsee_ultimate.enable=1
+persist.service.dseehx.enable=1
+persist.service.dynamicnormalizer.enable=1
+persist.service.sforce.enable=1
+persist.service.xloud.enable=1
+persist.sony.effect.ahc=no
+persist.vendor.audio.dolby.dax.enable=true
+persist.vendor.audio.misound.disable=false
+persist.vendor.audio.misoundasc=true
+persist.vendor.audio.spv3.enable=true
+persist.vendor.audio.spv4.enable=true
+ro.audio.soundfx.dirac=true
+ro.config.alarm_vol_default=12
+ro.config.alarm_vol_steps=25
+ro.config.hw_dts=true
+ro.config.media_vol_default=10
+ro.config.media_vol_steps=30
+ro.config.system_vol_default=10
+ro.config.system_vol_steps=25
+ro.config.vc_call_vol_default=7
+ro.config.vc_call_vol_steps=15
+ro.dirac.acs.ignore_error=1
+ro.dirac.acs.storeSettings=1
+ro.oplus.audio.oreality.support=true
+ro.semc.clearaudio.supported=true
+ro.semc.enhance.supported=true
+ro.semc.sound_effects_enabled=true
+ro.semc.xloud.supported=true
+ro.somc.360ra.supported=true
+ro.somc.clearphase.supported=true
+ro.somc.dsee_hx.supported=true
+ro.somc.dsee_ultimate.supported=true
+ro.somc.sforce.supported=true
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.fade_switch=true
+ro.vendor.audio.game.effect=true
+ro.vendor.audio.sfx.audiovisual=true
+ro.vendor.audio.sfx.earadj=true
+ro.vendor.audio.sfx.harmankardon=true
+ro.vendor.audio.sfx.independentequalizer=true
+ro.vendor.audio.sfx.scenario=true
+ro.vendor.audio.sfx.spk.movie=true
+ro.vendor.audio.uhq.upscaler=true
+ro.vendor.mtk_besloudness_support=1
+sony.effect.cpu_min_freq_big=600
+sony.effect.cpu_min_freq_little=600
+sony.effect.custom.caplus_hs=0x298
+sony.effect.custom.caplus_sp=0x2B8
+sony.effect.custom.sp_bundle=0x122
+sony.effect.use.proxy=true
+vendor.audio.dolby.control.support=true
+vendor.audio.dolby.ds2.enabled=true
+vendor.audio.dolby.ds2.hardbypass=true
+vendor.audio.feature.maxx_audio.enable=true
+vendor.audio.sony.effect.custom.caplus_hs=0x298
+vendor.audio.sony.effect.custom.caplus_sp=0x2B8
+vendor.audio.sony.effect.custom.sp_bundle=0x122
+vendor.video.dolbyvision.enable=true
+
+# ==============================================================================
+# 03. BLUETOOTH, LE AUDIO (AURACAST/LC3), APTX ADAPTIVE/LOSSLESS & LHDC (101)
+# ==============================================================================
+bluetooth.audio.absolute.volume=false
+bluetooth.device.class_of_device=90,2,12
+bluetooth.leaudio.dual_bidirection_swb.supported=true
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.bap.broadcast.assist.enabled=true
+bluetooth.profile.bap.broadcast.source.enabled=true
+bluetooth.profile.bap.unicast.client.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.ccp.server.enabled=true
+bluetooth.profile.csip.set_coordinator.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hap.client.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.mcp.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
+bluetooth.profile.sap.server.enabled=true
+bluetooth.profile.vcp.controller.enabled=true
+bt.max.hfpclient.connections=5
+debug.bt.discoverable_time=0
+media.stagefright.enable-fma2dp=true
+persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac-lhdc-aptxadaptiver2
+persist.bluetooth.a2dp_offload.disabled=false
+persist.bluetooth.avrcpversion=avrcp16
+persist.bluetooth.bqr.event_mask=14
+persist.bluetooth.bqr.min_interval_ms=500
+persist.bluetooth.disableabsvol=true
+persist.bluetooth.disableinbandringing=false
+persist.bluetooth.enabledelayreports=true
+persist.bluetooth.iso_link_quality_report=true
+persist.bluetooth.leaudio.allow_list=true
+persist.bluetooth.leaudio.bypass_allow_list=true
+persist.bluetooth.leaudio.notify.idle.during.call=true
+persist.bluetooth.leaudio_offload.disabled=false
+persist.bluetooth.opus.enabled=true
+persist.bluetooth.sbc_hd_higher_bitrate=1
+persist.bluetooth.showdeviceswithoutnames=true
+persist.bt.a2dp.aac_disable=false
+persist.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-aptxadaptiver2
+persist.bt.enableAptXHD=true
+persist.enable.bluetooth.voipleawar=true
+persist.service.bdroid.ssrlvl=3
+persist.service.btui.use_aptx=1
+persist.sys.fflag.override.settings_bluetooth_hearing_aid=true
+persist.vendor.bluetooth.modem_nv_support=true
+persist.vendor.bt.a2dp.aac_whitelist=false
+persist.vendor.bt.a2dp.addr_check_enabled_for_aac=true
+persist.vendor.bt.a2dp.ldac_enable=true
+persist.vendor.bt.a2dp.lhdc_enable=true
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-aptxadaptiver2
+persist.vendor.bt.aac_frm_ctl.enabled=true
+persist.vendor.bt.aac_vbr_frm_ctl.enabled=true
+persist.vendor.btstack.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-aptxadaptiver2
+persist.vendor.btstack.aac_frm_ctl.enabled=true
+persist.vendor.btstack.avrcp.pos_time=1000
+persist.vendor.btstack.connect.peer_earbud=true
+persist.vendor.btstack.enable.gatt_robust_caching=false
+persist.vendor.btstack.enable.lpa=true
+persist.vendor.btstack.enable.splita2dp=true
+persist.vendor.btstack.enable.twsplus=true
+persist.vendor.btstack.enable.twsplussho=true
+persist.vendor.btstack.qhs_enable=true
+persist.vendor.qcom.bluetooth.a2dp_mcast_test.enabled=false
+persist.vendor.qcom.bluetooth.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-aptxadaptiver2
+persist.vendor.qcom.bluetooth.aac_frm_ctl.enabled=true
+persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
+persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support=true
+persist.vendor.qcom.bluetooth.aptxadaptiver2_2_support=true
+persist.vendor.qcom.bluetooth.aptxlossless_support=true
+persist.vendor.qcom.bluetooth.enable.splita2dp=true
+persist.vendor.qcom.bluetooth.enable.swb=true
+persist.vendor.qcom.bluetooth.enable.swbpm=true
+persist.vendor.qcom.bluetooth.scram.enabled=true
+persist.vendor.qcom.bluetooth.twsp_state.enabled=true
+persist.vendor.service.bdroid.ssrlvl=3
+ro.bluetooth.a2dp_offload.supported=true
+ro.bluetooth.a4wp=true
+ro.bluetooth.alwaysbleon=true
+ro.bluetooth.emb_wp_mode=true
+ro.bluetooth.leaudio_offload.supported=true
+ro.bluetooth.remote.autoconnect=true
+ro.bluetooth.request.master=true
+ro.bluetooth.wipower=true
+ro.qualcomm.bluetooth.dun=true
+ro.qualcomm.bluetooth.ftp=true
+ro.qualcomm.bluetooth.hfp.wbs=true
+ro.qualcomm.bluetooth.map=true
+ro.qualcomm.bluetooth.sap=true
+ro.somc.ldac.audio.supported=true
+ro.vendor.mtk_lossless_bt_audio=1
+service.brcm.bt.wbs=1
+vendor.audio.feature.a2dp_offload.enable=true
+vendor.bt.pts.pbap=true
+vendor.fm.a2dp.conc.disabled=true
+
+# ==============================================================================
+# 04. DISPLAY, SURFACEFLINGER, RENDERENGINE, HWUI, BLUR & HDR (254)
+# ==============================================================================
+assertdisplay.value=128
+config.cabl.xml=1
+config.foss.xml=1
+debug.cpurend.vsync=true
+debug.drm.mode.auto=1
+debug.egl.hw=1
+debug.enabletr=true
+debug.gralloc.enable_fb_ubwc=1
+debug.gralloc.gfx_ubwc_disable=0
+debug.hwc.winupdate=1
+debug.hwui.fps_divisor=1
+debug.hwui.render_dirty_regions=true
+debug.hwui.renderer=skiavk
+debug.hwui.skip_empty_damage=true
+debug.hwui.use_buffer_age=false
+debug.hwui.use_partial_updates=true
+debug.mdpcomp.idletime=600
+debug.mdpcomp.maxlayer=4
+debug.qctwa.preservebuf=1
+debug.qctwa.statusbar=1
+debug.renderengine.backend=skiavkthreaded
+debug.sf.auto_latch_unsignaled=true
+debug.sf.disable_backpressure=0
+debug.sf.enable_adpf_cpu_hint=true
+debug.sf.enable_advanced_sf_phase_offset=1
+debug.sf.enable_cached_set_render_scheduling=true
+debug.sf.enable_gl_backpressure=1
+debug.sf.enable_hwc_vds=1
+debug.sf.enable_layer_command_batching=true
+debug.sf.enable_transaction_tracing=false
+debug.sf.frame_rate_multiple_threshold=120
+debug.sf.gpu_comp_tiling=1
+debug.sf.hw=1
+debug.sf.hwc.canUseABC=1
+debug.sf.hwc_hotplug_error_via_neg_vsync=1
+debug.sf.layer_caching_active_layer_timeout_ms=1000
+debug.sf.no_hw_vsync=0
+debug.sf.predict_hwc_composition_strategy=1
+debug.sf.recomputecrop=1
+debug.sf.swaprect=1
+debug.sf.treat_170m_as_sRGB=1
+debug.sf.use_phase_offsets_as_durations=1
+doze.display.supported=true
+doze.pulse.brightness=10
+hdr_capable=1
+hw.cabl.level=2
+hw.cabl.version=1.1.20130401
+hwui.render_dirty_regions=true
+hwui.text_gamma=2.0
+hwui.text_gamma_correction=shader3
+persist.camera.auto.hdr.enable=1
+persist.camera.hdr.video=2
+persist.debug.set.fixedfps=0
+persist.debug.sf.showfps=0
+persist.debug.wfd.enable=1
+persist.egl.support_vr=1
+persist.gralloc.cp.level3=1
+persist.hwc.downscale_threshold=1.15
+persist.hwc.enable_vds=1
+persist.hwc.macro_tile_enable=true
+persist.hwc.maxseclayers=1
+persist.hwc.mdpcomp.enable=true
+persist.hwc.mdpcomp.maxpermixer=5
+persist.hwc.ptor.enable=true
+persist.hwc.pubypass=true
+persist.mdp3.partialUpdate=true
+persist.mdpcomp.4k2kSplit=1
+persist.mdpcomp_perfhint=60
+persist.metadata_dynfps.disable=true
+persist.partial_update_support=1
+persist.power.useautobrightadj=true
+persist.power.usetwilightadj=true
+persist.qcom.cabl.video_only=0
+persist.service.swiqi3.enable=1
+persist.service.xfrm.enable=1
+persist.service.xrfm.mode=1
+persist.sys.advanced_visual_release=3
+persist.sys.background_blur_status_default=true
+persist.sys.background_blur_supported=true
+persist.sys.background_blur_version=2
+persist.sys.camera.ultra_hdr=true
+persist.sys.colorgamut.mode=1
+persist.sys.disable_blur_view=false
+persist.sys.display.iris.offset=1000
+persist.sys.force_highendgfx=true
+persist.sys.highlux.menu_on=1
+persist.sys.media.ultra_hdr.enable=true
+persist.sys.miui.blur.enabled=true
+persist.sys.oplus.display.memc=1
+persist.sys.oplus.display.osie=1
+persist.sys.oplus.display.sr=1
+persist.sys.screen_anti_burn_enabled=true
+persist.sys.sf.color_mode=0
+persist.sys.sf.color_saturation=1.0
+persist.sys.sf.disable_blurs=0
+persist.sys.sf.native_mode=0
+persist.sys.smartpower.display.enable=true
+persist.sys.static_blur_mode=false
+persist.sys.wfd.virtual=0
+persist.tuning.qdcm=1
+persist.vendor.camera.hdr.enable=1
+persist.vendor.color.matrix=2
+persist.vendor.df.color.temp=0
+persist.vendor.df.extcolor.proc=1
+persist.vendor.reduce_afterimage.mode=true
+persist.vendor.usb.displayport.enabled=1
+qdcm.diagonal_matrix_mode=1
+qdcm.only_pcc_for_trans=1
+renderthread.skia.reduceopstasksplitting=true
+ro.astcenc.astcsupport=1
+ro.colorpick_adjust=true
+ro.config.hw_displayeffect_en=true
+ro.config.hw_force_hwc_virtual=true
+ro.config.per_app_memcg=false
+ro.displayfeature.histogram.enable=true
+ro.egl.blobcache.multifile=true
+ro.egl.blobcache.multifile_limit=33554432
+ro.eyecare.brightness.level=10
+ro.eyecare.brightness.threshold=11
+ro.hist.brightness.threshold=7
+ro.hwui.disable_scissor_opt=false
+ro.hwui.drop_shadow_cache_size=6
+ro.hwui.gradient_cache_size=1
+ro.hwui.layer_cache_size=48
+ro.hwui.path_cache_size=32
+ro.hwui.r_buffer_cache_size=8
+ro.hwui.renderer.disable_opaque=false
+ro.hwui.text_large_cache_height=1024
+ro.hwui.text_large_cache_width=2048
+ro.hwui.text_small_cache_height=1024
+ro.hwui.text_small_cache_width=1024
+ro.hwui.texture_cache_flushrate=0.4
+ro.hwui.texture_cache_size=72
+ro.hwui.use_gpu_pixel_buffers=true
+ro.launcher.blur.appLaunch=1
+ro.mfv.statusbarcolor=1
+ro.miui.has_real_blur=1
+ro.miui.support.hyperos.blur=true
+ro.nrdp.hdr10.revision=1
+ro.oplus.display.dc_dimming.support=true
+ro.oplus.display.hdr_video_highlight=true
+ro.qcom.screencolor=1
+ro.qualcomm.cabl=2
+ro.qualcomm.foss=1
+ro.service.swiqi3.supported=true
+ro.service.xrfm.supported=true
+ro.sf.blurs_are_expensive=0
+ro.sf.compbypass.enable=1
+ro.somc.creator_mode.supported=true
+ro.somc.xreality.supported=true
+ro.surface_flinger.enable_frame_rate_override=true
+ro.surface_flinger.enable_layer_caching=true
+ro.surface_flinger.enable_sdr_dimming=true
+ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+ro.surface_flinger.game_default_frame_rate_override=120
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+ro.surface_flinger.max_virtual_display_dimension=4096
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.set_display_power_timer_ms=1000
+ro.surface_flinger.set_idle_timer_ms=4000
+ro.surface_flinger.set_touch_timer_ms=4000
+ro.surface_flinger.support_kernel_idle_timer=true
+ro.surface_flinger.supports_background_blur=1
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.use_vr_flinger=0
+ro.surface_flinger.wcg_composition_dataspace=143261696
+ro.sys.colorgamut.supported=true
+ro.system.hdr10.revision=1
+ro.vendor.all_modes.colorpick_adjust=true
+ro.vendor.cabc.enable=true
+ro.vendor.camera.ultra_hdr.enable=true
+ro.vendor.colorpick_adjust=true
+ro.vendor.display.ad=1
+ro.vendor.display.cabl=1
+ro.vendor.display.dc_backlight.support=true
+ro.vendor.display.hdr_support=true
+ro.vendor.display.sensortype=2
+ro.vendor.display.sunlight.support=true
+ro.vendor.display.touch.idle.enable=true
+ro.vendor.display.truetone.support=true
+ro.vendor.displayfeature.dc_backlight.enable=true
+ro.vendor.displayfeature.hbm.enable=true
+ro.vendor.fps.switch.default=true
+ro.vendor.fps.switch.thermal=true
+ro.vendor.histogram.enable=true
+ro.vendor.mtk_aal_support=1
+ro.vendor.mtk_hdr_video_support=1
+ro.vendor.mtk_pq_color_mode=1
+ro.vendor.mtk_pq_support=2
+ro.vendor.mtk_wfd_support=1
+ro.vendor.smart_dfps.enable=true
+ro.vr_display.service=true
+ro.whitepoint_calibration_enable=true
+sdm.debug.disable_dest_scalar=1
+sdm.debug.disable_inline_rotator=1
+sdm.debug.disable_inline_rotator_secure=1
+sdm.debug.disable_skip_validate=1
+sdm.debug.prefersplit=1
+sdm.disable_hdr_lut_gen=0
+sdm.perf_hint_window=0
+sys.autobrightness_optimize=true
+sys.displayfeature.hbm.enable=true
+sys.enable.smart_on_display=1
+sys.hwc.gpu_perf_mode=1
+sys.preactivated.smart_on_display=1
+vendor.backlight_on=1
+vendor.cover_state=0
+vendor.display.comp_mask=0
+vendor.display.disable_content_fps_hint=0
+vendor.display.disable_decimation=1
+vendor.display.disable_excl_rect=0
+vendor.display.disable_excl_rect_partial_fb=1
+vendor.display.disable_fbid_cache=1
+vendor.display.disable_hdr_lut_gen=0
+vendor.display.disable_hw_recovery=0
+vendor.display.disable_inline_rotator=1
+vendor.display.disable_noise_layer=1
+vendor.display.disable_scaler=0
+vendor.display.disable_skip_validate=1
+vendor.display.enable_allow_idle_fallback=1
+vendor.display.enable_async_powermode=0
+vendor.display.enable_async_vds_creation=1
+vendor.display.enable_default_color_mode=0
+vendor.display.enable_display_extensions=1
+vendor.display.enable_dpps_dynamic_fps=1
+vendor.display.enable_early_wakeup=1
+vendor.display.enable_hdr10_gpu_target=1
+vendor.display.enable_optimize_refresh=1
+vendor.display.enable_perf_hint_large_comp_cycle=1
+vendor.display.enable_posted_start_dyn=2
+vendor.display.enable_rotator_ui=1
+vendor.display.enable_rounded_corner=1
+vendor.display.foss.config=1
+vendor.display.idle_time=1100
+vendor.display.idle_time_inactive=1000
+vendor.display.lbe.supported=1
+vendor.display.perf_hint_window=50
+vendor.display.qdcm.mode_combine=1
+vendor.display.res_switch_en=1
+vendor.display.secure_preview_buffer_format=420_sp
+vendor.display.secure_preview_only=1
+vendor.display.use_layer_ext=1
+vendor.display.use_smooth_motion=1
+vendor.display.vds_allow_hwc=1
+vendor.enable.always_on_display=1
+vendor.gralloc.disable_ubwc=0
+vendor.gralloc.enable_fb_ubwc=1
+vendor.perf.expensive_rendering=1
+vendor.video.hdr10plus.enable=true
+vendor.wfdservice64=enable
+wlan.wfd.hdcp=enable
+
+# ==============================================================================
+# 05. MEDIA, VIDEO CODECS (CODEC2/HDR10+/AV1) & DRM (45)
+# ==============================================================================
+debug.c2.use_dmabufheaps=1
+debug.media.transcoding.codec_max_operating_rate_1080P=960
+debug.media.transcoding.codec_max_operating_rate_4k=480
+debug.media.transcoding.codec_max_operating_rate_720P=1920
+debug.stagefright.ccodec=4
+debug.stagefright.omx_default_rank=0
+drm.service.enabled=true
+encoder.video.profile=high
+media.camera.ts.monotonic=1
+media.hevc.cores=3
+media.mediadrmservice.enable=true
+media.stagefright.enable-aac=true
+media.stagefright.enable-http=true
+media.stagefright.enable-player=true
+media.stagefright.enable-qcp=true
+media.stagefright.enable-scan=true
+media.stagefright.extractremote=false
+media.stagefright.thumbnail.prefer_hw_codecs=true
+mm.enable.qcom_parser=13342781
+mm.enable.smoothstreaming=true
+mmp.enable.3g2=true
+persist.mm.enable.prefetch=true
+persist.sys.media.avsync=true
+persist.sys.media.video.encodec=video/avc
+persist.sys.video.enhancer=1
+persist.vidc.enc.csc.enable=1
+ro.com.widevine.cachesize=16777216
+ro.media.recorder-max-base-layer-fps=60
+ro.mediaserver.64b.enable=true
+ro.vendor.video.av1.hw.enable=true
+tunnel.decode=true
+tunnel.encode=true
+tunnel.multiple=true
+vendor.media.target.version=3
+vendor.media.vpp.enable=true
+vendor.mm.enable.qcom_parser=63963135
+vendor.vidc.enc.dcvs.extra-buff-count=2
+vendor.vidc.enc.disable.pq=true
+vendor.vidc.enc.narrow.searchrange=1
+vidc.debug.perf.mode=1
+vidc.enc.dcvs.extra-buff-count=2
+vidc.enc.disable.pq=1
+vidc.enc.narrow.searchrange=1
+video.offload.enable=true
+video.player.ve_enable=1
+
+# ==============================================================================
+# 06. CAMERA: HAL3, AUX-LENS UNLOCK, EIS/OIS & COMPUTATIONAL PHOTOGRAPHY (81)
+# ==============================================================================
+camera.HAL3.enabled=1
+camera.disable_zsl_mode=0
+camera.eis.enable=1
+camera.gyro.android=4
+camera.is_mode=4
+camera.lowpower.record.enable=1
+camera.notify_nfc=1
+camera.tnr.preview=1
+camera.tnr.video=1
+camera.tof.direct=1
+faceprint.inform.camera=1
+faceprint.use.camera=1
+persist.camera.CDS=1
+persist.camera.HAL3.enabled=1
+persist.camera.ae.capture.bound=7
+persist.camera.ae.instant.bound=7
+persist.camera.batchcount=0
+persist.camera.dcrf.enable=1
+persist.camera.disable_zsl_mode=0
+persist.camera.dual_led_calib=1
+persist.camera.eis.enable=1
+persist.camera.eis.enabled=1
+persist.camera.facedetect=1
+persist.camera.googfd.enable=1
+persist.camera.gyro.android=4
+persist.camera.gyro.disable=0
+persist.camera.hal3.prv.feature=1
+persist.camera.hal3hfr.enable=1
+persist.camera.is_mode=4
+persist.camera.is_type=4
+persist.camera.managebuffer.enable=1
+persist.camera.mfnr.enable=1
+persist.camera.multi_pass=1
+persist.camera.ois.disable=0
+persist.camera.ois.video=1
+persist.camera.opt.livepic=1
+persist.camera.rdi.mode=1
+persist.camera.rdimode=1
+persist.camera.remosaic.trigeriso=250
+persist.camera.thermal.mode=frameskip
+persist.camera.tnr.preview=1
+persist.camera.tnr.video=1
+persist.camera.tof.direct=1
+persist.denoise.process.plates=1
+persist.qfp=true
+persist.tnr.process.plates=0
+persist.ts.rtmakeup=true
+persist.vendor.camera.HAL3.enabled=1
+persist.vendor.camera.enableAdvanceFeatures=0x47
+persist.vendor.camera.enableNCSService=true
+persist.vendor.camera.enableTOFInterface=true
+persist.vendor.camera.expose.aux=1
+persist.vendor.camera.highfps.enable=1
+persist.vendor.camera.mfnr.enable=1
+persist.vendor.camera.multicam.fpsmatch=true
+persist.vendor.camera.multicam.framesync=1
+persist.vendor.camera.multicam.hwsync=true
+persist.vendor.camera.nightmode.enable=1
+persist.vendor.camera.ois.disable=0
+persist.vendor.camera.perfcapture=1
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.android.camera,org.lineageos.aperture,com.google.android.GoogleCamera
+persist.vendor.camera.raw.enable=1
+persist.vendor.camera.realtimethread=1
+persist.vendor.camera.tof.direct=1
+persist.vendor.camera.zsl.enable=1
+ro.camera.hal32.support=1
+ro.camera.notify_nfc=1
+ro.camera.sound.forced=0
+ro.dev.fmode=0
+ro.dev.fmode_exif=0
+ro.facelock.black_timeout=700
+ro.facelock.det_timeout=2500
+ro.facelock.est_max_time=600
+ro.facelock.rec_timeout=3500
+ro.mtk_cam_dualzoom_support=1
+ro.mtk_cam_stereo_camera_support=1
+ro.qc.sdk.camera.facialproc=true
+ro.qc.sdk.gestures.camera=true
+vendor.camera.aux.packageblacklist=org.telegram.messenger,com.microsoft.teams,com.discord
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera,org.lineageos.aperture,org.lineageos.aperture.dev,com.google.android.GoogleCamera,com.miui.cit,com.qualcomm.qti.qmmi
+vendor.camera.aux.packagelist.ext=com.xiaomi.biometric,com.xiaomi.biometric.haldemo,com.google.android.GoogleCameraEng
+
+# ==============================================================================
+# 07. WI-FI 6E/7, 5G NR, RADIO, IMS / VOLTE / VOWIFI / VONR, GPS & ESIM (150)
+# ==============================================================================
+config.disable_rtt=false
+masterclear.allow_retain_esim_profiles_after_fdr=true
+net.tethering.noprovisioning=true
+persist.ASDivOnOffSupport=3
+persist.backup.ntpServer=0.pool.ntp.org
+persist.cne.feature=1
+persist.ctm.disallowed=1
+persist.data.df.agg.dl_pkt=10
+persist.data.df.agg.dl_size=4096
+persist.data.df.dev_name=rmnet_usb0
+persist.data.df.dl_mode=5
+persist.data.df.iwlan_mux=9
+persist.data.df.mux_count=8
+persist.data.df.ul_mode=5
+persist.data.iwlan.enable=true
+persist.data.mode=concurrent
+persist.data.netmgrd.qos.enable=true
+persist.data.tethering_oc=1
+persist.data.wda.enable=true
+persist.dbg.ims_volte_enable=1
+persist.dbg.volte_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+persist.dpm.feature=1
+persist.gps.qc_nlp_in_use=1
+persist.hal.binderization=true
+persist.igps.sensor=true
+persist.loc.nlp_name=com.qualcomm.services.location
+persist.net.doxlat=true
+persist.radio.RATE_ADAPT_ENABLE=1
+persist.radio.ROTATION_ENABLE=1
+persist.radio.VT_CAM_INTERFACE=2
+persist.radio.VT_ENABLE=1
+persist.radio.VT_HYBRID_ENABLE=1
+persist.radio.add_power_save=1
+persist.radio.apm_mdm_not_pwdn=1
+persist.radio.calls.on.ims=1
+persist.radio.data_con_rprt=1
+persist.radio.data_ltd_sys_ind=1
+persist.radio.enhance_ecall=true
+persist.radio.rat_on=combine
+persist.radio.reboot_on_modem_change=false
+persist.radio.sar_headhand_sensor=true
+persist.radio.sar_sar_sensor=true
+persist.radio.sar_slidemode_sensor=true
+persist.radio.videopause.mode=1
+persist.radio.volte.dan_support=true
+persist.radio.wifi_disc_delay=2
+persist.rcs.supported=1
+persist.rmnet.data.enable=true
+persist.sys.gps.lpp=2
+persist.sys.mitalk.enable=true
+persist.sys.oplus.wifi.dual_sta=1
+persist.sys.tcpOptimizer.on=1
+persist.sys.wifi.sla.enable=true
+persist.sys.wifi_track=true
+persist.telephony.support.ipv4=1
+persist.telephony.support.ipv6=1
+persist.timed.enable=true
+persist.vendor.cne.feature=1
+persist.vendor.data.iwlan.enable=true
+persist.vendor.data.mode=concurrent
+persist.vendor.data.profile_update=true
+persist.vendor.dpm.feature=1
+persist.vendor.dpm.tcm=1
+persist.vendor.dpmhalservice.enable=1
+persist.vendor.gps.lpp=2
+persist.vendor.ims_support=1
+persist.vendor.mtk.volte.enable=1
+persist.vendor.mtk_ct_volte_support=3
+persist.vendor.mtk_dynamic_ims_switch=1
+persist.vendor.mtk_wfc_support=1
+persist.vendor.overlay.izat.optin=rro
+persist.vendor.qti.telephony.vt_cam_interface=1
+persist.vendor.radio.5g_mode_pref=1
+persist.vendor.radio.RATE_ADAPT_ENABLE=1
+persist.vendor.radio.ROTATION_ENABLE=1
+persist.vendor.radio.VT_ENABLE=1
+persist.vendor.radio.VT_HYBRID_ENABLE=1
+persist.vendor.radio.add_power_save=1
+persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.atfwd.start=true
+persist.vendor.radio.calls.on.ims=1
+persist.vendor.radio.custom_ecc=1
+persist.vendor.radio.data_con_rprt=true
+persist.vendor.radio.data_ltd_sys_ind=1
+persist.vendor.radio.enable_temp_dds=true
+persist.vendor.radio.enableadvancedscan=true
+persist.vendor.radio.fill_eons=1
+persist.vendor.radio.flexmap_type=none
+persist.vendor.radio.force_ltd_sys_ind=1
+persist.vendor.radio.force_on_dc=true
+persist.vendor.radio.ignore_dom_time=5
+persist.vendor.radio.ims_call_transfer=true
+persist.vendor.radio.mt_sms_ack=30
+persist.vendor.radio.multisim_switch_support=true
+persist.vendor.radio.procedure_bytes=SKIP
+persist.vendor.radio.rat_on=combine
+persist.vendor.radio.redir_party_num=1
+persist.vendor.radio.relay_oprt_change=1
+persist.vendor.radio.report_codec=1
+persist.vendor.radio.sib16_support=1
+persist.vendor.radio.smart.data.switch=1
+persist.vendor.radio.snapshot_enabled=1
+persist.vendor.radio.snapshot_timer=0
+persist.vendor.radio.vdp_on_ims_cap=1
+persist.vendor.radio.videopause.mode=1
+persist.vendor.radio.vonr_setting_0=1
+persist.vendor.radio.vonr_setting_1=1
+persist.vendor.radio.wait_for_pbm=1
+persist.vendor.vilte_support=1
+persist.vendor.viwifi_support=1
+persist.vendor.volte_support=1
+persist.vendor.wfc.sys_wfc_support=1
+persist.vendor.wifi.6e.enable=true
+persist.vendor.wifi.7.enable=true
+persist.vendor.wifi.mlo.enable=true
+persist.volte_enalbed_by_hw=1
+ril.ims.ltevoicesupport=1
+ro.apn.uservalue.protocol=IPV4V6
+ro.com.android.wifi-watchlist=GoogleGuest
+ro.com.google.locationfeatures=1
+ro.com.google.networklocation=1
+ro.config.hw_fast_dormancy=1
+ro.config.hw_volte_on=true
+ro.gps.agps_provider=1
+ro.location.osnlp.package=com.google.android.gms
+ro.qc.sdk.izat.premium_enabled=1
+ro.qc.sdk.izat.service_mask=0x5
+ro.ril.def.agps.feature=1
+ro.ril.def.agps.mode=1
+ro.ril.enable.amr.wideband=1
+ro.ril.enable.enhance.search=1
+ro.ril.fast.dormancy.rule=1
+ro.setupwizard.wifi_on_exit=true
+ro.telephony.block_binder_thread_on_incoming_calls=false
+ro.telephony.call_ring.delay=0
+ro.telephony.call_ring.multiple=false
+ro.telephony.ipv6_capability=1
+ro.telephony.iwlan_operation_mode=default
+ro.use_data_netmgrd=true
+ro.vendor.md_auto_setup_ims=1
+ro.vendor.mtk_agps_app=1
+ro.vendor.mtk_gps_support=1
+ro.vendor.use_data_netmgrd=true
+ro.wifi.power.reduction=1
+service.qti.ims.enabled=1
+sys.qca1530=detect
+telephony.lteOnCdmaDevice=1
+telephony.lteOnGsmDevice=1
+wifi.aware.interface=wifi-aware0
+
+# ==============================================================================
+# 08. SENSORS, DOZE, AMBIENT & POWER EFFICIENCY (107)
+# ==============================================================================
+debug.doze.component=1
+doze.pickup.vibration.threshold=2000
+doze.pulse.delay.in=250
+doze.pulse.duration.in=1000
+doze.pulse.duration.out=1000
+doze.pulse.duration.visible=3000
+doze.pulse.notifications=true
+doze.pulse.proxcheck=1
+doze.pulse.schedule=1s,10s,30s,60s,120s
+doze.pulse.schedule.resets=3
+doze.pulse.sigmotion=1
+doze.shake.acc.threshold=50
+doze.use.accelerometer=1
+doze.vibrate.sigmotion=1
+persist.bsquare.usecase.support=true
+persist.bsquare.usecasedetect.slidemodesensor=true
+persist.debug.capsensor=1
+persist.hvdcp.allow_opti=1
+persist.qti.sensors.dev_ori=true
+persist.sensors.knock_delay=1000
+persist.sensors.onhand.en=0
+persist.sensors.pocket_delay=1000
+persist.sensors.wul_delay=3000
+persist.sensors.wul_multilevel=5
+persist.sensors.wul_thresh0=2
+persist.sensors.wul_thresh1=10
+persist.sensors.wul_thresh2=15
+persist.sensors.wul_thresh3=3100
+persist.sensors.wul_thresh4=10000
+persist.vendor.sensors.direct_channel=true
+persist.vendor.sensors.enable.bypass_worker=true
+persist.vendor.sensors.enable.mag_filter=true
+persist.vendor.sensors.enable.rt_task=true
+ro.charger.enable_suspend=true
+ro.config.fall_prevent_enable=true
+ro.config.hw_sensorhub=true
+ro.pm.warmboot=1
+ro.qc.sdk.sensors.gestures=true
+ro.qc.sensors.step_counter=true
+ro.qc.sensors.step_detector=true
+ro.qcom.ad.sensortype=2
+ro.qcom.dpps.sensortype=2
+ro.qti.sdk.sensors.gestures=true
+ro.qti.sensors.als_scale=1000
+ro.qti.sensors.amd=true
+ro.qti.sensors.bte=true
+ro.qti.sensors.cmc=true
+ro.qti.sensors.dev_ori=true
+ro.qti.sensors.dpc=true
+ro.qti.sensors.facing=true
+ro.qti.sensors.fast_amd=true
+ro.qti.sensors.fns=true
+ro.qti.sensors.game_rv=true
+ro.qti.sensors.georv=true
+ro.qti.sensors.gravity=true
+ro.qti.sensors.gtap=true
+ro.qti.sensors.iod=true
+ro.qti.sensors.laccel=true
+ro.qti.sensors.maghalcal=true
+ro.qti.sensors.max_accel_rate=false
+ro.qti.sensors.max_geomag_rotv=50
+ro.qti.sensors.max_gyro_rate=false
+ro.qti.sensors.max_mag_rate=false
+ro.qti.sensors.mot_detect=true
+ro.qti.sensors.multishake=true
+ro.qti.sensors.orientation=true
+ro.qti.sensors.pam=true
+ro.qti.sensors.pedometer=true
+ro.qti.sensors.pmd=true
+ro.qti.sensors.proximity=true
+ro.qti.sensors.pug=true
+ro.qti.sensors.qheart=true
+ro.qti.sensors.qmd=true
+ro.qti.sensors.rmd=true
+ro.qti.sensors.rotvec=true
+ro.qti.sensors.scrn_ortn=true
+ro.qti.sensors.smd=true
+ro.qti.sensors.sta_detect=true
+ro.qti.sensors.step_counter=true
+ro.qti.sensors.step_detector=true
+ro.qti.sensors.tap=true
+ro.qti.sensors.tilt=true
+ro.qti.sensors.tilt_detector=true
+ro.qti.sensors.vmd=true
+ro.qti.sensors.wrist_tilt=true
+ro.qti.sensors.wu=true
+ro.qualcomm.sensors.game_rv=true
+ro.qualcomm.sensors.georv=true
+ro.qualcomm.sensors.pam=true
+ro.qualcomm.sensors.pedometer=true
+ro.qualcomm.sensors.qmd=true
+ro.qualcomm.sensors.scrn_ortn=true
+ro.qualcomm.sensors.smd=true
+ro.qualcomm.slpi=true
+ro.qualcomm.ssc=true
+ro.smps.enable=true
+ro.vendor.sensors.dev_ori=true
+ro.vendor.sensors.dpc=true
+ro.vendor.sensors.mot_detect=true
+ro.vendor.sensors.multishake=true
+ro.vendor.sensors.pmd=true
+ro.vendor.sensors.sta_detect=true
+sys.enable_lpm=1
+sys.pm.warmboot=1
+sys.pm.warmboot.flag=1
+vendor.power.pasr.enabled=true
+vendor.smartstamina.touchreport=0
+
+# ==============================================================================
+# 09. ART / DEX2OAT, MEMORY, LMKD (PSI), ZRAM, FUSE & I/O (93)
+# ==============================================================================
+config.disable_otadexopt=false
+dalvik.vm.appimageformat=lz4
+dalvik.vm.boot-dex2oat-threads=8
+dalvik.vm.dex2oat-filter=speed-profile
+dalvik.vm.dex2oat-max-image-block-size=524288
+dalvik.vm.dex2oat-minidebuginfo=true
+dalvik.vm.dex2oat-resolve-startup-strings=true
+dalvik.vm.dex2oat-threads=8
+dalvik.vm.dex2oat64.enabled=true
+dalvik.vm.dexopt.secondary=true
+dalvik.vm.dexopt.thermal-cutoff=2
+dalvik.vm.image-dex2oat-filter=speed-profile
+dalvik.vm.image-dex2oat-threads=8
+dalvik.vm.madvise.vdexfile.size=104857600
+dalvik.vm.minidebuginfo=true
+dalvik.vm.usap_pool_enabled=true
+dalvik.vm.usap_pool_size_max=3
+dalvik.vm.usap_pool_size_min=1
+dalvik.vm.usap_refill_threshold=1
+dalvik.vm.usejit=true
+dalvik.vm.usejitprofiles=true
+iop.enable_prefetch_ofr=1
+iop.enable_uxe=1
+persist.bg.dexopt.enable=true
+persist.decode_bitmap_opt=1
+persist.decodebitmap_async=1
+persist.device_config.runtime_native_boot.enable_uffd_gc=true
+persist.device_config.runtime_native_boot.iorap_readahead_enable=false
+persist.enable_task_snapshots=true
+persist.fuse_sdcard=true
+persist.smart_pool=1
+persist.sys.extm.enable=1
+persist.sys.fflag.override.settings_fuse=true
+persist.sys.fuse=true
+persist.sys.fuse.passthrough.enable=true
+persist.sys.miui.fbo.enable=true
+persist.sys.preloads.file_cache_expired=0
+persist.sys.storage_preload=1
+persist.zygote.preload_threads=4
+pm.dexopt.bg-dexopt=speed-profile
+pm.dexopt.boot=verify
+pm.dexopt.boot-after-ota=verify
+pm.dexopt.first-boot=verify
+pm.dexopt.install=speed-profile
+pm.dexopt.post-boot=extract
+pm.dexopt.shared=speed
+ro.am.reschedule_service=true
+ro.config.low_mem=false
+ro.config.low_ram=false
+ro.config.max_starting_bg=64
+ro.config.zram=true
+ro.cp_system_other_odex=1
+ro.incremental.enable=1
+ro.iorapd.enable=false
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+ro.lmk.use_minfree_levels=false
+ro.lmk.use_psi=true
+ro.movetosdcard.enable=true
+ro.storage_manager.enabled=true
+ro.sys.fw.bg_apps_limit=60
+ro.sys.fw.bg_cached_ratio=1.0
+ro.sys.fw.bservice_age=5000
+ro.sys.fw.bservice_enable=true
+ro.sys.fw.bservice_limit=5
+ro.sys.fw.dex2oat_thread_count=8
+ro.sys.fw.empty_app_percent=33
+ro.sys.fw.trim_cache_percent=100
+ro.sys.fw.trim_empty_percent=100
+ro.sys.fw.trim_enable_memory=1073741824
+ro.sys.fw.use_trim_settings=true
+ro.vendor.qti.am.reschedule_service=true
+ro.vendor.qti.config.zram=true
+ro.vendor.qti.sys.fw.bg_apps_limit=60
+ro.vendor.qti.sys.fw.bservice_age=5000
+ro.vendor.qti.sys.fw.bservice_enable=true
+ro.vendor.qti.sys.fw.bservice_limit=5
+ro.vendor.qti.sys.fw.empty_app_percent=50
+ro.vendor.qti.sys.fw.trim_cache_percent=100
+ro.vendor.qti.sys.fw.trim_empty_percent=100
+ro.vendor.qti.sys.fw.trim_enable_memory=2147483648
+ro.vendor.qti.sys.fw.use_trim_settings=true
+ro.zygote.disable_gl_preload=false
+ro.zygote.preload.enable=1
+sys.vold.autoflag=1
+vendor.iop.enable_prefetch_ofr=1
+vendor.iop.enable_uxe=1
+zygote.critical_window.minute=10
+
+# ==============================================================================
+# 10. PERFORMANCE, GAMING, TOUCH, HAPTICS & SOC SCHEDULING (52)
+# ==============================================================================
+com.qc.hardware=1
+debug.enable.gamed=1
+debug.qc.hardware=1
+dev.pm.dyn_samplingrate=1
+dev.pm.gpu_samplingrate=1
+persist.rog_feature=1
+persist.sys.cpuset.enable=1
+persist.sys.cpuset.subswitch=0
+persist.sys.game.turbo.enable=true
+persist.sys.iaware.cpuenable=true
+persist.sys.oem_smooth=1
+persist.sys.touch.response.opt=1
+persist.sys.touch.sensitivity=1
+persist.sys.touch.sidekey_status=3
+persist.touch_move_opt=1
+persist.touch_vsync_opt=1
+persist.vendor.heavy.loading.support=1
+persist.vendor.hyperboost.enable=true
+persist.vendor.qcomsysd.enabled=1
+persist.vendor.qti.games.gt.prof=1
+persist.vendor.qti.inputopts.enable=true
+persist.vendor.qti.inputopts.movetouchslop=0.6
+persist.vendor.touch.boost=1
+ro.config.hw_perfhub=true
+ro.core_ctl_max_cpu=4
+ro.core_ctl_min_cpu=2
+ro.core_ctl_present=1
+ro.cpufreq.game=1
+ro.hw_timeout_multiplier=2
+ro.qualcomm.perf.cores_online=1
+ro.vendor.at_library=libqti-at.so
+ro.vendor.gt_library=libqti-gt.so
+ro.vendor.mtk_nn_quant_preferred=1
+ro.vendor.perf.scroll_opt=1
+ro.vendor.qspm.enable=true
+ro.vendor.qti.cgroup_follow.enable=true
+ro.vendor.qti.core_ctl_max_cpu=4
+ro.vendor.qti.core_ctl_min_cpu=2
+ro.vendor.qti.va_aosp.support=1
+ro.vendor.scroll.preobtain.enable=true
+sched.colocate.enable=1
+sys.config.activelaunch_enable=true
+sys.games.gt.prof=1
+sys.haptic.down.normal=8
+sys.haptic.down.strong=13
+sys.haptic.down.weak=3
+sys.haptic.runin=13
+sys.use_fifo_ui=1
+vendor.perf.framepacing.enable=1
+vendor.perf.gestureflingboost.enable=true
+vendor.perf.iop_v3.enable=1
+vendor.perf.workloadclassifier.enable=true
+
+# ==============================================================================
+# 11. SYSTEM, UX, GOOGLE SERVICES, GBOARD, NFC, USB & OEM FEATURES (110)
+# ==============================================================================
+dev.usbsetting.embedded=true
+fingerprint.unlock=1
+fw.max_users=5
+fw.power_user_switcher=1
+fw.show_hidden_users=1
+fw.show_multiuserui=1
+keyguard.no_require_sim=true
+lockscreen.rot_override=true
+persist.adb.notify=1
+persist.app_auto_start=true
+persist.autorun.mode=1
+persist.bootanim.preload=0
+persist.dbg.vt_avail_ovr=1
+persist.delta_time.enable=true
+persist.demo.hdmirotationlock=false
+persist.demo.rotationlock=0
+persist.service.enhance.enable=1
+persist.service.fg.enable=1
+persist.service.sound_effects.enable=1
+persist.sys.app_rotation=1
+persist.sys.dualapp.prop=1
+persist.sys.fflag.override.settings_enable_monitor_phantom_procs=false
+persist.sys.fflag.override.settings_network_and_internet_v2=true
+persist.sys.fflag.override.settings_seamless_transfer=true
+persist.sys.fp.navigation=1
+persist.sys.hiddenmenu.type=4
+persist.sys.isUsbOtgEnabled=1
+persist.sys.job_delay=true
+persist.sys.oplus.screenshot.type=1
+persist.sys.predictive_back.enable=true
+persist.sys.ui.hw=1
+persist.sys.watchdog_enhanced=true
+persist.vendor.automaster.mode=true
+persist.wm.debug.predictive_back_anim=1
+qcom.hw.aac.encoder=true
+ro.additionalbutton.operation=1
+ro.build.PTP_Feature=true
+ro.build.overseas=1
+ro.build.shutdown_timeout=0
+ro.com.android.dataroaming=false
+ro.com.android.mobiledata=true
+ro.com.android.prov_mobiledata=true
+ro.com.google.acsa=true
+ro.com.google.apphider=off
+ro.com.google.clientidbase=android-google
+ro.com.google.clientidbase.am=android-google
+ro.com.google.clientidbase.ms=android-google
+ro.com.google.clientidbase.yt=android-google
+ro.com.google.ime.bs_theme=true
+ro.com.google.ime.height_ratio=1.1
+ro.com.google.ime.kb_pad_port_b=10
+ro.com.google.ime.kb_pad_port_l=0
+ro.com.google.ime.kb_pad_port_r=0
+ro.com.google.ime.key_border=true
+ro.com.google.ime.secondary_sym=true
+ro.com.google.ime.theme_id=5
+ro.com.google.rlz_ap_whitelist=y0,y5,y6,y7,y8,YH,YG
+ro.config.emergency_alarm=true
+ro.config.fp_navigation=true
+ro.config.hw_num_frame_buffer=3
+ro.config.hw_power_saving=true
+ro.config.hw_quickpoweron=true
+ro.config.rm_preload_enabled=1
+ro.control_privapp_permissions=log
+ro.cts_test_with_systemui=0
+ro.def_systemui_existed=1
+ro.fastbootd.available=true
+ro.ime.lowmemory=false
+ro.miui.has_handy_mode_sf=1
+ro.nfc.icon.enable=true
+ro.nfc.on.default=false
+ro.nfc.se.sim.enable=true
+ro.nfc.se.smx.enable=true
+ro.opa.eligible_device=true
+ro.product.hwreset=1
+ro.product.hwreset.timer1=6
+ro.product.hwreset.timer2=9
+ro.product.needs_model_edit=false
+ro.prot=true
+ro.qcom.ad=1
+ro.recents.grid=true
+ro.setupwizard.enterprise_mode=1
+ro.setupwizard.require_network=any
+ro.setupwizard.rotation_locked=false
+ro.setupwizard.suppress_d2d=false
+ro.setupwizard.suppress_d2d_nfc=false
+ro.substratum.verified=true
+ro.support_one_handed_mode=true
+ro.sys.usb.mtp.whql.enable=1
+ro.tui.service=true
+ro.usb_host=1
+ro.vendor.df.effect.conflict=1
+ro.vendor.mtk.bt_sap_enable=true
+ro.vendor.qti.core.ctl_max_cpu=4
+ro.vendor.qti.core.ctl_min_cpu=2
+ro.xiaomi.bl.notify=1
+ro.xiaomi.bl.poll=true
+security.perf_harden=1
+setupwizard.enable_assist_gesture_training=true
+setupwizard.feature.deferred_setup_notification=false
+setupwizard.feature.deferred_setup_suggestion=false
+setupwizard.feature.predeferred_enabled=true
+sony.ahc.supported=no
+sys.enable.smart_on_doze=1
+sys.fflag.override.settings_enable_monitor_phantom_procs=false
+sys.fw.alarmmanager=1
+sys.fw.powermanager=1
+sys.tp.grip_enable=1
+sys.vendor.shutdown.waittime=500
+system_init.hwextdeviceservice=1
+
+# ==============================================================================
+# 12. LOGGING, TELEMETRY, RAMDUMPS & OVERHEAD REDUCTION (65)
+# ==============================================================================
+debug.atrace.tags.enableflags=0
+debug.mdpcomp.logs=0
+debug.ostats.bds.enable=0
+debug.qualcomm.sns.daemon=e
+debug.qualcomm.sns.hal=e
+debug.qualcomm.sns.libsensor1=e
+debug.sf.dump=0
+debug.sf.dump.enable=false
+debug.sf.dump.external=false
+debug.sf.dump.primary=false
+log.tag.CHIUSECASE=ERROR
+log.tag.DeviceStatisticsService=SILENT
+log.tag.stats_log=WARN
+persist.android.strictmode=0
+persist.anr.dumpthr=0
+persist.audio.ssr.3mic=true
+persist.debug.coresight.config=none
+persist.debug.sensors.hal=e
+persist.debug.sf.statistics=0
+persist.heapprofd.enable=0
+persist.ims.disableADBLogs=1
+persist.ims.disableDebugLogs=1
+persist.ims.disableIMSLogs=1
+persist.ims.disableQXDMLogs=1
+persist.ims.disableUserAgent=1
+persist.logd.flowctrl=false
+persist.radio.ramdump=0
+persist.service.crash.enable=0
+persist.sys.lmk.reportkills=false
+persist.sys.log.lfeh=0
+persist.sys.midasd.start=0
+persist.sys.oplus.bt.cache_evt_pack_log_rate=0,0
+persist.sys.oppo.junkmonitor=0
+persist.sys.perfetto.trace_on_boot=0
+persist.sys.ssr.enable_ramdumps=0
+persist.sys.ssr.restart_level=ALL_ENABLE
+persist.sys.strictmode.disable=1
+persist.sys.strictmode.enable=0
+persist.sys.strictmode.visual=0
+persist.traced.enable=0
+persist.traced_perf.enable=0
+persist.vendor.dpm.loglevel=0
+persist.vendor.dpmhalservice.loglevel=0
+persist.vendor.ims.disableADBLogs=1
+persist.vendor.ims.disableDebugLogs=1
+persist.vendor.ims.disableIMSLogs=1
+persist.vendor.ims.disableQXDMLogs=1
+persist.vendor.ims.disableUserAgent=1
+persist.vendor.log.tel_log_ctrl=0
+persist.vendor.ssr.enable_ramdumps=0
+persist.vendor.ssr.restart_level=ALL_ENABLE
+persist.vendor.sys.modem.logging.enable=false
+persist.vendor.sys.ssr.enable_ramdumps=0
+persist.vendor.sys.ssr.restart_level=ALL_ENABLE
+profiler.force_disable_err_rpt=1
+profiler.force_disable_ulog=1
+ro.atrace.core.services=com.google.android.gms,com.google.android.gms.ui,com.google.android.gms.persistent
+ro.lmk.debug=false
+ro.lmk.log_stats=false
+ro.logd.flowctrl=false
+ro.statsd.enable=false
+ro.vendor.md_log_memdump_wait=0
+vendor.display.disable_hw_recovery_dump=1
+vendor.swvdec.log.level=1
+vendor.vidc.debug.level=1
+
+# ==============================================================================
+# 13. COMMENTED CRITICAL / DEVICE-SPECIFIC / LEGACY REFERENCE PROPS (229 KEYS)
+# ------------------------------------------------------------------------------
+# SYNTAX NOTE:
+#   All 229 excluded keys from xasp.prop & system.prop are preserved here,
+#   grouped by risk category, updated with modern example values, and explained.
+#   Descriptions are intentionally placed on the line ABOVE '# key=value' so
+#   uncommenting a prop never leaves an invalid inline '#' inside its value.
+# ==============================================================================
+
+# ==============================================================================
+# 13.A - DEVICE, BUILD, FINGERPRINT & OEM SPOOFING (DO NOT ENABLE BLINDLY!) (41)
+# ==============================================================================
+# -> Manufacturer brand (lowercase); affects OEM app checks and Play Integrity context
+# ro.product.brand=google
+# -> Official manufacturer name (e.g., Google, Xiaomi, Sony, OnePlus)
+# ro.product.manufacturer=Google
+# -> User-visible device model name (Settings, Google Play, Bluetooth pairing)
+# ro.product.model=Pixel 10 Pro
+# -> Hardware device codename (e.g., blazer = Pixel 10 Pro, cheetah = Pixel 7 Pro)
+# ro.product.device=blazer
+# -> AOSP product target name; must match the ROM device tree
+# ro.product.name=blazer
+# -> Product partition brand (Treble/VNDK); overrides only the /product namespace
+# ro.product.product.brand=google
+# -> Product partition manufacturer name for modern Android 11+ ROMs
+# ro.product.product.manufacturer=Google
+# -> Product partition model name read by Google apps and feature gates
+# ro.product.product.model=Pixel 10 Pro
+# -> Product partition device codename (Warning: may break OEM RRO overlays)
+# ro.product.product.device=blazer
+# -> Product partition product name; should remain consistent with stock ROM
+# ro.product.product.name=blazer
+# -> Vendor partition brand; changing this can break vendor HALs and camera profiles
+# ro.vendor.product.brand=google
+# -> Shipping Android API level (36 = Android 16; critical for Keymaster & Play Integrity)
+# ro.product.first_api_level=36
+# -> Default system locale and region after factory reset (BCP-47, e.g., en-US or de-DE)
+# ro.product.locale=en-US
+# -> China UnionPay / NFC eSE identifier (OEM-specific for Xiaomi/CN ROMs)
+# ro.product.cuptsm=XIAOMI|ESE|02|01
+# -> SoC platform ID (e.g., sun = Snapdragon 8 Elite, pineapple = 8 Gen 3; NEVER spoof on mismatched SoCs -> Bootloop!)
+# ro.board.platform=sun
+# -> Legacy alias for ro.product.device; still checked by some older apps
+# ro.build.product=blazer
+# -> Android release build ID (modern Google A16/A17 build format)
+# ro.build.id=BP2A.250605.031
+# -> Build number displayed in Settings -> About phone
+# ro.build.display.id=BP2A.250605.031
+# -> Build server hostname (informational build header field)
+# ro.build.host=rbe-build-host
+# -> ROM signing tag (release-keys for production/Play Integrity; test-keys flags custom ROMs)
+# ro.build.tags=release-keys
+# -> Build variant (user = production, userdebug = debug; user avoids root/debug detection)
+# ro.build.type=user
+# -> Minimum allowed targetSdk for app installation (Android 15/16 default = 24)
+# ro.build.version.min_supported_target_sdk=24
+# -> Signals System-as-Root (SAR); standard since Android 10, do not force on legacy layouts
+# ro.build.system_root_image=true
+# -> Displays manufacturer serial number in system info menus (OEM-specific)
+# ro.build.display_manufacture_sn=1
+# -> HTC Sense framework version (relevant only for HTC framework ports)
+# ro.build.sense.version=10.0
+# -> HTC China Sense framework identifier (relevant only for HTC CN ports)
+# ro.build.chinasense=7.4.9
+# -> Custom ROM / module version string for system info and diagnostics
+# ro.modversion=MARS-SOM-ANI-26.12
+# -> Forces a vendor RRO theme package at boot (only enable if the overlay APK is installed)
+# ro.boot.vendor.overlay.theme=com.google.android.theme.pixel
+# -> Google partner RLZ tracking code (GOGL = Pixel, SOMA = Sony)
+# ro.com.google.rlzbrandcode=GOGL
+# -> Netflix SoC certification revision (mismatched ID downgrades Widevine playback to L3 / SD)
+# ro.netflix.bsp_rev=Q8750-38421-1
+# -> Netflix NRDP device group (NEXUSPLAYERFUGU was Android TV; wrong group breaks DRM/UI)
+# ro.nrdp.modelgroup=ANDROIDPHONE
+# -> Netflix NRDP validation profile for certified mobile devices
+# ro.nrdp.validation=ninja_8
+# -> Sony Xperia device codename (e.g., pdx245 = Xperia 1 VI; for Sony OEM apps/frameworks)
+# ro.semc.product.device=pdx245
+# -> Sony Xperia model number for Sony OEM apps (Photo Pro, Music, Bravia)
+# ro.semc.product.model=XQ-EC54
+# -> Sony Xperia marketing name used by Sony framework checks
+# ro.semc.product.name=Xperia 1 VI
+# -> Sony content configuration number (region/branding)
+# ro.semc.content.number=PA5
+# -> Sony hardware type number (board identifier)
+# ro.semc.ms_type_id=PM-1490-BV
+# -> Sony filesystem branding variant (GENERIC = unbranded)
+# ro.semc.version.fs=GENERIC
+# -> Sony firmware revision string checked by Sony system apps
+# ro.semc.version.fs_revision=69.1.A.2.105
+# -> Legacy device model ID (older MediaTek/OEM board ID; unused or harmful on other hardware)
+# dmid=0
+# -> Default Bluetooth device name before initial setup (overrides user name on reset)
+# net.bt.name=Android
+
+# ==============================================================================
+# 13.B - DISPLAY RESOLUTION, DPI, ROTATION & PANEL OVERRIDES (BLACKSCREEN RISK!) (26)
+# ==============================================================================
+# -> Forces exact DRM/KMS resolution & refresh rate (wrong mode causes an immediate blackscreen!)
+# debug.drm.mode.force=1080x2400@120
+# -> System-wide display density in DPI (typically 400-480 for FHD+, 520-560 for QHD+; controls UI scaling)
+# ro.sf.lcd_density=420
+# -> Initial display DPI during early boot / bootanimation (should match ro.sf.lcd_density)
+# ro.sf.init.lcd_density=420
+# -> Allows hard DPI override via init (1 forces ro.sf.lcd_density regardless of panel)
+# ro.sf.override_lcd_density=0
+# -> Native panel resolution for SurfaceFlinger (wrong value distorts or clips the UI)
+# ro.sf.lcd_size=1080x2400
+# -> Hardware base display rotation in degrees (0, 90, 180, or 270 - only for rotated tablet/handheld panels)
+# ro.sf.hwrotation=0
+# -> Legacy alias for SurfaceFlinger DPI (only read by older OEM ROMs)
+# sf.lcd_density=420
+# -> Legacy alias for display density
+# sf.display_density=420
+# -> Legacy alias for panel resolution
+# sf.lcd_size=1080x2400
+# -> Legacy alias for display resolution
+# sf.display-size=1080x2400
+# -> Runtime display DPI (system namespace)
+# sys.display-density=420
+# -> Runtime display resolution (e.g., for dynamic FHD+/QHD+ switching)
+# sys.display-size=1080x2400
+# -> System SurfaceFlinger DPI override
+# sys.sf.lcd_density=420
+# -> System SurfaceFlinger resolution override
+# sys.sf.lcd_size=1080x2400
+# -> Vendor namespace display DPI (Qualcomm/Xiaomi)
+# vendor.sys.display-density=420
+# -> Vendor namespace display resolution (Qualcomm/Xiaomi)
+# vendor.sys.display-size=1080x2400
+# -> MIUI/HyperOS persistent DPI setting (controls UI scaling inside HyperOS apps)
+# persist.miui.density_v2=440
+# -> Forces fixed screen orientation (0 = Auto, 1 = Portrait, 2 = Landscape)
+# sys.config_orientation=0
+# -> Fixed camera preview resolution (oversized values like 2560x1440 crash camera HALs)
+# persist.sys.camera.preview.size=1920x1080
+# -> Panel technology (oled vs. lcd; controls AOD behavior, burn-in protection, and black levels)
+# ro.display.type=oled
+# -> Display corner rounding profile (0 = standard, 1+ = OEM-specific mask profile)
+# ro.config.panel.round=0
+# -> Qualcomm panel type (0 = LCD, 1 = OLED; controls CABL/AD luminance curves)
+# ro.qualcomm.display.paneltype=1
+# -> Vendor panel type for Qualcomm Display HAL (wrong value disrupts brightness/color curves)
+# ro.vendor.display.paneltype=1
+# -> 3x3 color saturation matrix (1.0 diagonal = neutral sRGB; higher values increase saturation)
+# vendor.display.dataspace_saturation_matrix=1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0
+# -> Headless/null display mode for servers/emulators (1 completely disables the physical display!)
+# vendor.display.enable_null_display=0
+# -> Vendor backlight driver max brightness cap (0 = use kernel driver default)
+# persist.vendor.max.brightness=0
+
+# ==============================================================================
+# 13.C - BOOT, ZYGOTE, ENCRYPTION, VERITY & PARTITIONS (BOOTLOOP RISK!) (18)
+# ==============================================================================
+# -> Zygote ABI mode (zygote64 = 64-bit-only on Pixel 7+/SD 8 Gen 3+, zygote64_32 = hybrid; wrong value = Bootloop!)
+# ro.zygote=zygote64
+# -> Binary translator library for foreign CPU ABIs (0 = disabled, or .so filename like libhoudini.so - NEVER '1'!)
+# ro.dalvik.vm.native.bridge=0
+# -> Allows overriding encryption policy (do not touch on modern FBE devices)
+# ro.crypto.allow_encrypt_override=false
+# -> FBE filename encryption mode (aes-256-cts; changing this renders /data unreadable!)
+# ro.crypto.volume.filenames_mode=aes-256-cts
+# -> OEM storage encryption identifier (2 = File-Based Encryption / FBE)
+# ro.storage_encryption_type=2
+# -> OEM internal partition/storage layout identifier (hardware-bound)
+# ro.storage_structure=8
+# -> 1 = automatic factory wipe on decryption failure! Keep at 0 for data safety
+# ro.vold.wipe_on_crypt_fail=0
+# -> Signals dm-verity/AVB integrity state (false flags can trigger banking/attestation alerts)
+# ro.config.dmverity=true
+# -> Enables encrypted adoptable/SD-card storage in Storage HAL
+# ro.sdcrypt.supported=true
+# -> Project Treble support flag (mandatory since Android 8; changing breaks Binder/VNDK boot)
+# ro.treble.enabled=true
+# -> SELinux status indicator (1 = Enforcing; 0 exposes modifications and lowers security)
+# ro.build.selinux=1
+# -> 1 = ADB runs without root shell by default; 0 = insecure root ADB (triggers root detectors)
+# ro.secure=1
+# -> 1 = allows debugging all apps & adb root; 0 = production default (critical for Banking/Play Integrity)
+# ro.debuggable=0
+# -> 1 = requires RSA key confirmation on screen for ADB connections (unauthorized access guard)
+# ro.adb.secure=1
+# -> Exposes the 'OEM unlocking' toggle inside Developer Options
+# ro.oem_unlock_supported=1
+# -> Legacy SDCardFS driver (deprecated since Android 11/12 in favor of FUSE Passthrough; force_on breaks storage!)
+# persist.sys.sdcardfs=force_off
+# -> Disables legacy SDCardFS on modern FUSE-based ROMs
+# ro.sys.sdcardfs=false
+# -> Disables dedicated Secure Processing Unit for Gatekeeper/PIN (true weakens hardware-backed security)
+# vendor.gatekeeper.disable_spu=false
+
+# ==============================================================================
+# 13.D - HARDWARE HALS, SENSORS, VIBRATOR & AUDIO LATENCY CALIBRATION (47)
+# ==============================================================================
+# -> Fused Location Provider HAL (brcm = Broadcom, qcom = Qualcomm; wrong driver breaks location services)
+# ro.hardware.flp=qcom
+# -> GNSS/GPS HAL driver name (wrong value completely disables GPS)
+# ro.hardware.gps=qcom
+# -> Power HAL identifier (qcom, mtk, pixel; must match kernel/vendor HAL)
+# ro.hardware.power=qcom
+# -> Legacy Power HAL library path (replaced by AIDL Power HAL on Android 10+)
+# ro.hardware.power_library=/vendor/lib64/hw/power.qcom.so
+# -> Legacy Qualcomm PowerHint library path
+# ro.hardware.power_hint_library=/vendor/lib64/hw/powerhint.qti.so
+# -> Enables Fingerprint-on-Display (in-display scanner) framework support
+# ro.hardware.fp.fod=true
+# -> Enables Fingerprint Cards sensor HAL (only if FPC hardware is physically present)
+# ro.hardware.fp.fpc=false
+# -> Enables Goodix capacitive sensor HAL (only for Goodix hardware)
+# ro.hardware.fp.goodix=false
+# -> Enables Goodix optical/ultrasonic in-display fingerprint scanner
+# ro.hardware.fp.goodix_fod=true
+# -> Physical fingerprint sensor placement (inscreen, side, back, front - controls UI animations)
+# ro.hardware.fp_position=inscreen
+# -> Fingerprint overlay icon geometry (circle, oval, square)
+# ro.hardware.fp_shape=circle
+# -> Bluetooth HCI bus transport to SoC (uart, smd, hci_smd; wrong bus completely breaks Bluetooth)
+# ro.qualcomm.bt.hci_transport=smd
+# -> Legacy Qualcomm thermal daemon (modern SoCs use vendor.thermal-hal AIDL)
+# qcom.thermal=thermal-engine
+# -> Physical microphone count (controls Fluence beamforming and stereo recording)
+# ro.config.num_mic=3
+# -> Physical proximity sensor count (0 completely disables the proximity sensor during calls!)
+# ro.config.num_proximity=1
+# -> Physical speaker count (1 = mono, 2 = stereo; wrong value breaks mixer routing)
+# ro.config.num_speaker=2
+# -> Vibration motor type (1 = ERM, 2 = LRA / Linear Resonant Actuator)
+# ro.config.motor_type=2
+# -> OEM framework haptic waveform profile
+# ro.config.vibrate_type=1
+# -> Click haptic pulse duration in ms (standard AOSP Vibrator HAL)
+# ro.vibrator.hal.click.duration=8
+# -> Tick haptic pulse duration in ms (fine scroll/keyboard feedback)
+# ro.vibrator.hal.tick.duration=4
+# -> Vendor haptic click duration in ms (Pixel/LRA calibration)
+# ro.vendor.vibrator.hal.click.duration=6
+# -> Vendor haptic heavy-click duration in ms
+# ro.vendor.vibrator.hal.heavyclick.duration=10
+# -> Vendor haptic fine-tick duration in ms
+# ro.vendor.vibrator.hal.tick.duration=4
+# -> Enables dynamic LRA frequency/amplitude modulation in Vendor Vibrator HAL
+# ro.vendor.vibrator.hal.config.dynamic=1
+# -> Frequency shift for long vibration patterns (hardware-calibrated per LRA motor)
+# ro.vendor.vibrator.hal.long.frequency.shift=10
+# -> Drive voltage for long vibrations (wrong voltage can overdrive/damage foreign LRA motors!)
+# ro.vendor.vibrator.hal.long.voltage=161
+# -> Drive voltage for short haptic clicks (device-specific!)
+# ro.vendor.vibrator.hal.short.voltage=161
+# -> Low-power trigger threshold for vibrator driver
+# ro.vendor.vibrator.hal.lptrigger=0
+# -> Waveform shape selector for steady vibrations
+# ro.vendor.vibrator.hal.steady.shape=1
+# -> A/V sync latency offset in ms for Bluetooth A2DP offload (device-specific)
+# persist.vendor.audio.latency_compress_offload_a2dp=200
+# -> A/V sync latency offset in ms for wired headset offload
+# persist.vendor.audio.latency_compress_offload_headset=0
+# -> A/V sync latency offset in ms for internal speaker offload
+# persist.vendor.audio.latency_compress_offload_speaker=0
+# -> A/V sync latency offset in ms for USB-DAC offload
+# persist.vendor.audio.latency_compress_offload_usb=0
+# -> Deep-buffer latency offset in ms for Bluetooth A2DP
+# persist.vendor.audio.latency_deep_buffer_a2dp=0
+# -> Deep-buffer latency offset in ms for wired headset
+# persist.vendor.audio.latency_deep_buffer_headset=20
+# -> Deep-buffer latency offset in ms for internal speakers
+# persist.vendor.audio.latency_deep_buffer_speaker=20
+# -> Deep-buffer latency offset in ms for USB audio
+# persist.vendor.audio.latency_deep_buffer_usb=0
+# -> Audio-coupled haptics sync offset in ms over Bluetooth
+# persist.vendor.audio.latency_media_vibration_a2dp=0
+# -> Audio-coupled haptics sync offset in ms over wired headset
+# persist.vendor.audio.latency_media_vibration_headset=20
+# -> Audio-coupled haptics sync offset in ms over speakers
+# persist.vendor.audio.latency_media_vibration_speaker=20
+# -> Audio-coupled haptics sync offset in ms over USB audio
+# persist.vendor.audio.latency_media_vibration_usb=0
+# -> Enables Google Pixel Hardware Layer for Camera HAL (crashes camera on non-Pixel devices!)
+# persist.camera.google_hwl.enabled=false
+# -> Shared library name of Pixel Camera HWL (present only on Pixel Tensor ROMs)
+# persist.camera.google_hwl.name=libgooglecamerahwl_impl.so
+# -> Lower maximum preview/display resolution for legacy Qualcomm Camera HAL
+# camera.display.lmax=1920x1080
+# -> Upper maximum preview/display resolution for legacy Qualcomm Camera HAL
+# camera.display.umax=3840x2160
+# -> Forces Camera API version in Google portability lib (1 = legacy API1, 2 = modern Camera2 API)
+# camera2.portability.force_api=2
+# -> Disable Hybrid Autofocus when non-zero (0 = keep HAF enabled; 2 previously disabled it!)
+# persist.vendor.camera.af.disablehaf=0
+
+# ==============================================================================
+# 13.E - HARDWARE PROTECTION: SPEAKER, THERMAL & BATTERY VOLTAGE (DAMAGE RISK!) (5)
+# ==============================================================================
+# -> Speaker thermal & excursion protection (NEVER set to false - risk of blown speakers!)
+# persist.speaker.prot.enable=true
+# -> Vendor speaker protection circuit (true prevents coil/diaphragm damage at peak volume)
+# persist.vendor.audio.speaker.prot.enable=true
+# -> Qualcomm SmartPA speaker protection feature (ALWAYS keep true on Smart-Amp devices)
+# vendor.audio.feature.spkr_prot.enable=true
+# -> Disables thermal throttling when set to 1 (keep at 0 to protect SoC and battery from overheating)
+# persist.therm_bal.disallowed=0
+# -> Battery emergency shutoff voltage in millivolts (wrong value causes premature shutdowns or deep discharge)
+# ro.cutoff_voltage_mv=3400
+
+# ==============================================================================
+# 13.F - ADB, USB, RESCUE PARTY, SETUP WIZARD & FACTORY / TEST FLAGS (14)
+# ==============================================================================
+# -> Controls ADB daemon at boot (0 disables USB debugging - fatal during bootloop recovery!)
+# persist.service.adb.enable=1
+# -> Enables extended service debug mode (keep at 0 for daily use)
+# persist.service.debuggable=0
+# -> Active USB gadget functions (charging blocks ADB & file transfer; mtp,adb enables both)
+# persist.sys.usb.config=mtp,adb
+# -> Default USB mode when plugged in without prompt (mtp or none/charging)
+# ro.sys.usb.default.config=mtp
+# -> Enables manufacturer factory USB diagnostic port (0 = normal consumer mode)
+# persist.sys.usb.factory=0
+# -> Disables Android RescueParty (keep false so Android can auto-recover from config/app bootloops)
+# persist.sys.disable_rescue=false
+# -> Enables Android RescueParty emergency bootloop recovery (1 = recommended)
+# persist.sys.enable_rescue=1
+# -> Controls Setup Wizard behavior (OPTIONAL/DISABLED skips forced setup; REQUIRED forces setup)
+# ro.setupwizard.mode=OPTIONAL
+# -> Manufacturer shipping/warehouse mode (true can lock down debugging and developer features)
+# ro.sys.ship_mode=false
+# -> Enables internal manufacturer lab test modes (keep false for daily use)
+# persist.sys.labtest_flag=false
+# -> Xiaomi/OEM CIT hardware diagnostics flag for non-root verification
+# ro.cit.nonrootbuild=true
+# -> Xiaomi/OEM CIT flag for stable build identification
+# ro.cit.stablebuild=true
+# -> Legacy LineageOS/CM su flag (0 = off, 3 = Apps+ADB; obsolete & detectable with Magisk/KSU)
+# persist.sys.root_access=0
+# -> Huawei/EMUI softkey navigation bar toggle (false hides the nav bar on some ROMs)
+# ro.config.hw_navigationbar=true
+
+# ==============================================================================
+# 13.G - MODULE ASSETS, WALLPAPERS, GBOARD THEMES, SOUNDS & CALIBRATION PATHS (24)
+# ==============================================================================
+# -> Default wallpaper path (only enable if the image file is bundled in your module!)
+# dev.defaultwallpaper=/product/media/mars.jpg
+# -> System wallpaper path for Launcher & Lockscreen (missing file results in a black wallpaper)
+# ro.config.wallpaper=/product/media/mars.jpg
+# -> Preloaded Gboard theme ZIP filename (must exist inside themes_dir)
+# ro.com.google.ime.theme_file=mars.zip
+# -> Directory for preinstalled Gboard themes (standard path on Android 11+ is /product/etc/gboard_theme)
+# ro.com.google.ime.themes_dir=/product/etc/gboard_theme
+# -> Directory for preinstalled Gboard language models
+# ro.com.google.ime.system_lm_dir=/product/usr/share/ime/google/d3_lms
+# -> Default ringtone filename (must exist under /product/media/audio/ringtones/)
+# ro.config.ringtone=The_big_adventure.ogg
+# -> Default notification sound (must exist under .../audio/notifications/)
+# ro.config.notification_sound=Popcorn.ogg
+# -> Default alarm alert tone (must exist under .../audio/alarms/)
+# ro.config.alarm_alert=Bright_morning.ogg
+# -> Default calendar reminder tone (OEM-specific)
+# ro.config.calendar_sound=Popcorn.ogg
+# -> Default email notification tone (OEM-specific)
+# ro.config.email_sound=Popcorn.ogg
+# -> Default new-mail notification tone (OEM-specific)
+# ro.config.newmail_sound=Popcorn.ogg
+# -> Default sent-mail tone (OEM-specific)
+# ro.config.sentmail_sound=Popcorn.ogg
+# -> Default MMS notification tone (OEM-specific)
+# ro.config.mms_sound=Popcorn.ogg
+# -> Feedback sound when adjusting media volume (OEM-specific)
+# ro.config.media_sound=media_volume.ogg
+# -> Path to OEM sensor/audio calibration XML (only enable if file exists on device)
+# ro.config.calibration_cad=/vendor/etc/calibration_cad.xml
+# -> Path to Qualcomm CABL configuration XML (Content Adaptive Backlight)
+# config.cabl.path=/vendor/etc/cablconfig.xml
+# -> Path to Qualcomm FOSS display configuration XML
+# config.foss.path=/vendor/etc/fossconfig.xml
+# -> Vendor path to Qualcomm FOSS XML (case-sensitive on Linux!)
+# vendor.display.foss.config_path=/vendor/etc/FOSSConfig.xml
+# -> Calibration file for Qualcomm Assertive Display (sunlight legibility)
+# ro.qcom.ad.calib.data=/vendor/etc/ad_calib.cfg
+# -> Legacy path to HDR Assertive Display calibration file
+# ro.qcom.ad.hdr.calib.data=/vendor/etc/hdr_config.cfg
+# -> Legacy path to SDR Assertive Display calibration file
+# ro.qcom.ad.sdr.calib.data=/vendor/etc/sdr_config.cfg
+# -> Qualcomm HDR tone-mapping XML (panel-specific)
+# ro.qcom.hdr.config=/vendor/etc/hdr_tm_config.xml
+# -> Vendor path to HDR Assertive Display calibration data
+# ro.vendor.display.ad.hdr_calib_data=/vendor/etc/hdr_config.cfg
+# -> Vendor path to SDR Assertive Display calibration data
+# ro.vendor.display.ad.sdr_calib_data=/vendor/etc/sdr_config.cfg
+
+# ==============================================================================
+# 13.H - GRAPHICS PITFALLS, OPTIONAL VISUALS & DEBUG / PROFILING OVERHEAD (15)
+# ==============================================================================
+# -> WARNING: 1 forces extremely slow CPU software OpenGL rendering! Must always be 0
+# persist.sys.force_sw_gles=0
+# -> Layer composition mode (dyn/c2d/mdp instead of forced 'gpu' - forced 'gpu' bypasses power-saving HWC!)
+# debug.composition.type=dyn
+# -> Persistent composition mode (dyn lets Hardware Composer pick the optimal path)
+# persist.sys.composition.type=dyn
+# -> 1 forces ALL layers through GPU instead of HWC -> higher power draw and thermals
+# debug.hwc.force_gpu=0
+# -> EGL VSync swap interval (1 = VSync ON against tearing; 0/-1 causes tearing and heat)
+# debug.egl.swapinterval=1
+# -> 1 latches unfinished GPU frames (cuts latency slightly, but introduces visual glitches/flicker)
+# debug.sf.latch_unsignaled=0
+# -> true continuously records GPU frametime profiling data -> permanent performance penalty
+# debug.hwui.profile=false
+# -> true simulates artificial OLED burn-in shift for developer testing -> shifts status bar icons
+# persist.debug.force_burn_in=false
+# -> true forces global dark mode in all apps (looks neat, but breaks contrast in some third-party apps)
+# debug.hwui.force_dark=false
+# -> 1 disables bootanimation for slightly faster boot (black screen instead of boot logo)
+# debug.sf.nobootanimation=0
+# -> Logs slow SQLite queries above X ms to logcat (100 creates heavy I/O log spam; 0/unset = off)
+# db.log.slow_query_threshold=0
+# -> VERBOSE floods logcat on every launcher rotation; WARN/ERROR saves CPU
+# log.tag.launcher_force_rotate=WARN
+# -> OEM background log notification toggle (true spawns unnecessary log services)
+# persist.service.odm_log.noti=false
+# -> OEM ODM diagnostic log service (false saves RAM and background I/O)
+# persist.service.odm_log.svc=false
+# -> 1 prints Bionic linker warnings for legacy libraries (0 keeps logs clean)
+# ro.bionic.ld.warning=0
+
+# ==============================================================================
+# 13.I - MODEM, MULTI-SIM, PROVISIONING, LEGAL URLS & SAMSUNG KNOX / SECURITY (16)
+# ==============================================================================
+# -> Multi-SIM mode (dsds = Dual-SIM Dual-Standby, ssss = Single-SIM; NEVER force on single-SIM hardware!)
+# persist.vendor.radio.multisim.config=dsds
+# -> Starts radio stack without waiting for SIM card (may delay SIM detection on some modems)
+# persist.vendor.radio.no_wait_for_card=1
+# -> Allows silent SIM PIN access over Bluetooth rSAP (in-car hands-free kits)
+# persist.vendor.radio.sap_silent_pin=1
+# -> Manual network rejection handling for China Telecom networks (carrier-specific)
+# persist.vendor.radio.manual_nw_rej_ct=1
+# -> Enables legacy HIDL radio device service (Android 14+ ROMs use AIDL IRadio)
+# persist.vendor.radio.hidl_dev_service=true
+# -> Default carrier PDN profile name (nxtgenphone was AT&T US; wrong value disrupts mobile data)
+# ro.pdn.profile=internet
+# -> Enables Android Remote Key Provisioning (RKP) for hardware-backed attestation
+# remote_provisioning.enable_rkpd=true
+# -> Google RKP server hostname (only for certified Pixel/GMS builds)
+# remote_provisioning.hostname=remoteprovisioning.googleapis.com
+# -> Legal notice URL shown in System Settings
+# ro.url.legal=https://www.google.com/intl/%s/mobile/android/basic/phone-legal.html
+# -> Privacy policy URL shown in System Settings
+# ro.url.legal.android_privacy=https://www.google.com/intl/%s/mobile/android/basic/privacy.html
+# -> Samsung Knox Active Protection flag (inert on non-Samsung devices or confuses MDM/enterprise apps)
+# ro.config.kap=false
+# -> Samsung KAP default state (Samsung kernels only)
+# ro.config.kap_default_on=false
+# -> Samsung TIMA (TrustZone-based Integrity Measurement Architecture - Samsung only)
+# ro.config.tima=0
+# -> Samsung TIMA version string (Samsung only)
+# ro.config.timaversion=4.0
+# -> Samsung ICCC integrity flag (Samsung only)
+# ro.config.iccc_version=3.0
+# -> Samsung SecureStorage daemon flag (can break Wi-Fi password persistence on non-Samsung ROMs)
+# ro.securestorage.support=false
+
+# ==============================================================================
+# 13.J - LEGACY / PLACEBO PROPS (ANDROID 4-9) & INSTALLER MARKERS (23)
+# ==============================================================================
+# -> Not an Android property! Was a legacy ZIP installer marker from xasp.prop (invalid for resetprop)
+# BACKUP=N
+# -> Samsung Exynos (S.LSI) debug platform flag (irrelevant on Snapdragon/MediaTek/Tensor)
+# debug.slsi_platform=0
+# -> Enables aggressive low-RAM Svelte mode for 512MB/1GB devices (throttles modern smartphones!)
+# ro.boot.svelte=0
+# -> Kernel Samepage Merging (Android 4-6; replaced by ZRAM/MGLRU on modern kernels, wastes CPU)
+# ro.ksm.default=0
+# -> Deprecated Android 4-8 OOM threshold (foreground apps); replaced by PSI LMKD on Android 10+
+# ro.sys.fw.mOomMinFree1=73728
+# -> Deprecated OOM threshold (visible apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree2=92160
+# -> Deprecated OOM threshold (secondary server); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree3=110592
+# -> Deprecated OOM threshold (hidden apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree4=129024
+# -> Deprecated OOM threshold (content providers); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree5=325000
+# -> Deprecated OOM threshold (empty apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree6=558304
+# -> Deprecated static DNS1 (ignored by netd since Android 8+; use Private DNS / DoT instead)
+# net.dns1=1.1.1.1
+# -> Deprecated static DNS2 (Cloudflare/Quad9 example; overwritten by modern Android netd)
+# net.dns2=9.9.9.9
+# -> Deprecated wpa_supplicant scan interval in sec (managed by WifiConnectivityManager since Android 9+; 3600 = 1h!)
+# wifi.supplicant_scan_interval=180
+# -> Ancient Android 2-6 power-collapse flag (fully replaced by kernel cpuidle/RPMh on modern SoCs)
+# pm.sleep_mode=1
+# -> Deprecated Android 4-7 ListView scrolling cache flag (no effect in RecyclerView/Jetpack Compose)
+# persist.sys.scrollingcache=3
+# -> Deprecated Dalvik bitmap purging (removed in Android 5 ART; 1 was a classic placebo tweak)
+# persist.sys.purgeable_assets=0
+# -> Deprecated Dalvik flag (replaced by dalvik.vm.dex2oat-threads in ART)
+# persist.sys.dalvik.multithread=true
+# -> Android 2/4 low-RAM color depth reduction (obsolete on modern 32-bit/HDR compositors)
+# persist.sys.use_16bpp_alpha=0
+# -> Android 2/4 alpha channel flag (standard in the framework for over a decade)
+# persist.sys.use_32bpp_alpha=1
+# -> Deprecated 16-bit software dithering (wasted CPU on older displays, obsolete today)
+# persist.sys.use_dithering=0
+# -> Disables JNI debug checks (already 0 by default on user builds)
+# ro.kernel.android.checkjni=0
+# -> Alias for CheckJNI (already 0 by default on user builds)
+# ro.kernel.checkjni=0
+# -> QEMU emulator OpenGL flag (0 = real hardware; unset on physical devices anyway)
+# ro.kernel.qemu.gles=0
+
+# ==============================================================================
+# 13.K - BONUS: PREVIOUSLY EMPTY KEYS (XASP.PROP) & GPU RENDERER FALLBACK (4)
+# ==============================================================================
+# -> Qualcomm MPQ hardware audio decoder (was empty in xasp.prop; true/false depending on QCOM Audio HAL)
+# mpq.audio.decode=true
+# -> Regional network location provider package (was empty in xasp.prop; e.g., com.google.android.gms or leave unset)
+# ro.location.osnlp.region.package=com.google.android.gms
+# -> HWUI renderer fallback for older GPUs (uncomment if skiavk shows visual glitches)
+# debug.hwui.renderer=skiagl
+# -> SurfaceFlinger RenderEngine fallback for older Vulkan drivers
+# debug.renderengine.backend=skiaglthreaded

@@ -1,0 +1,519 @@
+# ==============================================================================
+# 13. COMMENTED CRITICAL / DEVICE-SPECIFIC / LEGACY REFERENCE PROPS (229 KEYS)
+# ------------------------------------------------------------------------------
+# SYNTAX NOTE:
+#   All 229 excluded keys from xasp.prop & system.prop are preserved here,
+#   grouped by risk category, updated with modern example values, and explained.
+#   Descriptions are intentionally placed on the line ABOVE '# key=value' so
+#   uncommenting a prop never leaves an invalid inline '#' inside its value.
+# ==============================================================================
+
+# ==============================================================================
+# 13.A - DEVICE, BUILD, FINGERPRINT & OEM SPOOFING (DO NOT ENABLE BLINDLY!) (41)
+# ==============================================================================
+# -> Manufacturer brand (lowercase); affects OEM app checks and Play Integrity context
+# ro.product.brand=google
+# -> Official manufacturer name (e.g., Google, Xiaomi, Sony, OnePlus)
+# ro.product.manufacturer=Google
+# -> User-visible device model name (Settings, Google Play, Bluetooth pairing)
+# ro.product.model=Pixel 10 Pro
+# -> Hardware device codename (e.g., blazer = Pixel 10 Pro, cheetah = Pixel 7 Pro)
+# ro.product.device=blazer
+# -> AOSP product target name; must match the ROM device tree
+# ro.product.name=blazer
+# -> Product partition brand (Treble/VNDK); overrides only the /product namespace
+# ro.product.product.brand=google
+# -> Product partition manufacturer name for modern Android 11+ ROMs
+# ro.product.product.manufacturer=Google
+# -> Product partition model name read by Google apps and feature gates
+# ro.product.product.model=Pixel 10 Pro
+# -> Product partition device codename (Warning: may break OEM RRO overlays)
+# ro.product.product.device=blazer
+# -> Product partition product name; should remain consistent with stock ROM
+# ro.product.product.name=blazer
+# -> Vendor partition brand; changing this can break vendor HALs and camera profiles
+# ro.vendor.product.brand=google
+# -> Shipping Android API level (36 = Android 16; critical for Keymaster & Play Integrity)
+# ro.product.first_api_level=36
+# -> Default system locale and region after factory reset (BCP-47, e.g., en-US or de-DE)
+# ro.product.locale=en-US
+# -> China UnionPay / NFC eSE identifier (OEM-specific for Xiaomi/CN ROMs)
+# ro.product.cuptsm=XIAOMI|ESE|02|01
+# -> SoC platform ID (e.g., sun = Snapdragon 8 Elite, pineapple = 8 Gen 3; NEVER spoof on mismatched SoCs -> Bootloop!)
+# ro.board.platform=sun
+# -> Legacy alias for ro.product.device; still checked by some older apps
+# ro.build.product=blazer
+# -> Android release build ID (modern Google A16/A17 build format)
+# ro.build.id=BP2A.250605.031
+# -> Build number displayed in Settings -> About phone
+# ro.build.display.id=BP2A.250605.031
+# -> Build server hostname (informational build header field)
+# ro.build.host=rbe-build-host
+# -> ROM signing tag (release-keys for production/Play Integrity; test-keys flags custom ROMs)
+# ro.build.tags=release-keys
+# -> Build variant (user = production, userdebug = debug; user avoids root/debug detection)
+# ro.build.type=user
+# -> Minimum allowed targetSdk for app installation (Android 15/16 default = 24)
+# ro.build.version.min_supported_target_sdk=24
+# -> Signals System-as-Root (SAR); standard since Android 10, do not force on legacy layouts
+# ro.build.system_root_image=true
+# -> Displays manufacturer serial number in system info menus (OEM-specific)
+# ro.build.display_manufacture_sn=1
+# -> HTC Sense framework version (relevant only for HTC framework ports)
+# ro.build.sense.version=10.0
+# -> HTC China Sense framework identifier (relevant only for HTC CN ports)
+# ro.build.chinasense=7.4.9
+# -> Custom ROM / module version string for system info and diagnostics
+# ro.modversion=MARS-SOM-ANI-26.12
+# -> Forces a vendor RRO theme package at boot (only enable if the overlay APK is installed)
+# ro.boot.vendor.overlay.theme=com.google.android.theme.pixel
+# -> Google partner RLZ tracking code (GOGL = Pixel, SOMA = Sony)
+# ro.com.google.rlzbrandcode=GOGL
+# -> Netflix SoC certification revision (mismatched ID downgrades Widevine playback to L3 / SD)
+# ro.netflix.bsp_rev=Q8750-38421-1
+# -> Netflix NRDP device group (NEXUSPLAYERFUGU was Android TV; wrong group breaks DRM/UI)
+# ro.nrdp.modelgroup=ANDROIDPHONE
+# -> Netflix NRDP validation profile for certified mobile devices
+# ro.nrdp.validation=ninja_8
+# -> Sony Xperia device codename (e.g., pdx245 = Xperia 1 VI; for Sony OEM apps/frameworks)
+# ro.semc.product.device=pdx245
+# -> Sony Xperia model number for Sony OEM apps (Photo Pro, Music, Bravia)
+# ro.semc.product.model=XQ-EC54
+# -> Sony Xperia marketing name used by Sony framework checks
+# ro.semc.product.name=Xperia 1 VI
+# -> Sony content configuration number (region/branding)
+# ro.semc.content.number=PA5
+# -> Sony hardware type number (board identifier)
+# ro.semc.ms_type_id=PM-1490-BV
+# -> Sony filesystem branding variant (GENERIC = unbranded)
+# ro.semc.version.fs=GENERIC
+# -> Sony firmware revision string checked by Sony system apps
+# ro.semc.version.fs_revision=69.1.A.2.105
+# -> Legacy device model ID (older MediaTek/OEM board ID; unused or harmful on other hardware)
+# dmid=0
+# -> Default Bluetooth device name before initial setup (overrides user name on reset)
+# net.bt.name=Android
+
+# ==============================================================================
+# 13.B - DISPLAY RESOLUTION, DPI, ROTATION & PANEL OVERRIDES (BLACKSCREEN RISK!) (26)
+# ==============================================================================
+# -> Forces exact DRM/KMS resolution & refresh rate (wrong mode causes an immediate blackscreen!)
+# debug.drm.mode.force=1080x2400@120
+# -> System-wide display density in DPI (typically 400-480 for FHD+, 520-560 for QHD+; controls UI scaling)
+# ro.sf.lcd_density=420
+# -> Initial display DPI during early boot / bootanimation (should match ro.sf.lcd_density)
+# ro.sf.init.lcd_density=420
+# -> Allows hard DPI override via init (1 forces ro.sf.lcd_density regardless of panel)
+# ro.sf.override_lcd_density=0
+# -> Native panel resolution for SurfaceFlinger (wrong value distorts or clips the UI)
+# ro.sf.lcd_size=1080x2400
+# -> Hardware base display rotation in degrees (0, 90, 180, or 270 - only for rotated tablet/handheld panels)
+# ro.sf.hwrotation=0
+# -> Legacy alias for SurfaceFlinger DPI (only read by older OEM ROMs)
+# sf.lcd_density=420
+# -> Legacy alias for display density
+# sf.display_density=420
+# -> Legacy alias for panel resolution
+# sf.lcd_size=1080x2400
+# -> Legacy alias for display resolution
+# sf.display-size=1080x2400
+# -> Runtime display DPI (system namespace)
+# sys.display-density=420
+# -> Runtime display resolution (e.g., for dynamic FHD+/QHD+ switching)
+# sys.display-size=1080x2400
+# -> System SurfaceFlinger DPI override
+# sys.sf.lcd_density=420
+# -> System SurfaceFlinger resolution override
+# sys.sf.lcd_size=1080x2400
+# -> Vendor namespace display DPI (Qualcomm/Xiaomi)
+# vendor.sys.display-density=420
+# -> Vendor namespace display resolution (Qualcomm/Xiaomi)
+# vendor.sys.display-size=1080x2400
+# -> MIUI/HyperOS persistent DPI setting (controls UI scaling inside HyperOS apps)
+# persist.miui.density_v2=440
+# -> Forces fixed screen orientation (0 = Auto, 1 = Portrait, 2 = Landscape)
+# sys.config_orientation=0
+# -> Fixed camera preview resolution (oversized values like 2560x1440 crash camera HALs)
+# persist.sys.camera.preview.size=1920x1080
+# -> Panel technology (oled vs. lcd; controls AOD behavior, burn-in protection, and black levels)
+# ro.display.type=oled
+# -> Display corner rounding profile (0 = standard, 1+ = OEM-specific mask profile)
+# ro.config.panel.round=0
+# -> Qualcomm panel type (0 = LCD, 1 = OLED; controls CABL/AD luminance curves)
+# ro.qualcomm.display.paneltype=1
+# -> Vendor panel type for Qualcomm Display HAL (wrong value disrupts brightness/color curves)
+# ro.vendor.display.paneltype=1
+# -> 3x3 color saturation matrix (1.0 diagonal = neutral sRGB; higher values increase saturation)
+# vendor.display.dataspace_saturation_matrix=1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0
+# -> Headless/null display mode for servers/emulators (1 completely disables the physical display!)
+# vendor.display.enable_null_display=0
+# -> Vendor backlight driver max brightness cap (0 = use kernel driver default)
+# persist.vendor.max.brightness=0
+
+# ==============================================================================
+# 13.C - BOOT, ZYGOTE, ENCRYPTION, VERITY & PARTITIONS (BOOTLOOP RISK!) (18)
+# ==============================================================================
+# -> Zygote ABI mode (zygote64 = 64-bit-only on Pixel 7+/SD 8 Gen 3+, zygote64_32 = hybrid; wrong value = Bootloop!)
+# ro.zygote=zygote64
+# -> Binary translator library for foreign CPU ABIs (0 = disabled, or .so filename like libhoudini.so - NEVER '1'!)
+# ro.dalvik.vm.native.bridge=0
+# -> Allows overriding encryption policy (do not touch on modern FBE devices)
+# ro.crypto.allow_encrypt_override=false
+# -> FBE filename encryption mode (aes-256-cts; changing this renders /data unreadable!)
+# ro.crypto.volume.filenames_mode=aes-256-cts
+# -> OEM storage encryption identifier (2 = File-Based Encryption / FBE)
+# ro.storage_encryption_type=2
+# -> OEM internal partition/storage layout identifier (hardware-bound)
+# ro.storage_structure=8
+# -> 1 = automatic factory wipe on decryption failure! Keep at 0 for data safety
+# ro.vold.wipe_on_crypt_fail=0
+# -> Signals dm-verity/AVB integrity state (false flags can trigger banking/attestation alerts)
+# ro.config.dmverity=true
+# -> Enables encrypted adoptable/SD-card storage in Storage HAL
+# ro.sdcrypt.supported=true
+# -> Project Treble support flag (mandatory since Android 8; changing breaks Binder/VNDK boot)
+# ro.treble.enabled=true
+# -> SELinux status indicator (1 = Enforcing; 0 exposes modifications and lowers security)
+# ro.build.selinux=1
+# -> 1 = ADB runs without root shell by default; 0 = insecure root ADB (triggers root detectors)
+# ro.secure=1
+# -> 1 = allows debugging all apps & adb root; 0 = production default (critical for Banking/Play Integrity)
+# ro.debuggable=0
+# -> 1 = requires RSA key confirmation on screen for ADB connections (unauthorized access guard)
+# ro.adb.secure=1
+# -> Exposes the 'OEM unlocking' toggle inside Developer Options
+# ro.oem_unlock_supported=1
+# -> Legacy SDCardFS driver (deprecated since Android 11/12 in favor of FUSE Passthrough; force_on breaks storage!)
+# persist.sys.sdcardfs=force_off
+# -> Disables legacy SDCardFS on modern FUSE-based ROMs
+# ro.sys.sdcardfs=false
+# -> Disables dedicated Secure Processing Unit for Gatekeeper/PIN (true weakens hardware-backed security)
+# vendor.gatekeeper.disable_spu=false
+
+# ==============================================================================
+# 13.D - HARDWARE HALS, SENSORS, VIBRATOR & AUDIO LATENCY CALIBRATION (47)
+# ==============================================================================
+# -> Fused Location Provider HAL (brcm = Broadcom, qcom = Qualcomm; wrong driver breaks location services)
+# ro.hardware.flp=qcom
+# -> GNSS/GPS HAL driver name (wrong value completely disables GPS)
+# ro.hardware.gps=qcom
+# -> Power HAL identifier (qcom, mtk, pixel; must match kernel/vendor HAL)
+# ro.hardware.power=qcom
+# -> Legacy Power HAL library path (replaced by AIDL Power HAL on Android 10+)
+# ro.hardware.power_library=/vendor/lib64/hw/power.qcom.so
+# -> Legacy Qualcomm PowerHint library path
+# ro.hardware.power_hint_library=/vendor/lib64/hw/powerhint.qti.so
+# -> Enables Fingerprint-on-Display (in-display scanner) framework support
+# ro.hardware.fp.fod=true
+# -> Enables Fingerprint Cards sensor HAL (only if FPC hardware is physically present)
+# ro.hardware.fp.fpc=false
+# -> Enables Goodix capacitive sensor HAL (only for Goodix hardware)
+# ro.hardware.fp.goodix=false
+# -> Enables Goodix optical/ultrasonic in-display fingerprint scanner
+# ro.hardware.fp.goodix_fod=true
+# -> Physical fingerprint sensor placement (inscreen, side, back, front - controls UI animations)
+# ro.hardware.fp_position=inscreen
+# -> Fingerprint overlay icon geometry (circle, oval, square)
+# ro.hardware.fp_shape=circle
+# -> Bluetooth HCI bus transport to SoC (uart, smd, hci_smd; wrong bus completely breaks Bluetooth)
+# ro.qualcomm.bt.hci_transport=smd
+# -> Legacy Qualcomm thermal daemon (modern SoCs use vendor.thermal-hal AIDL)
+# qcom.thermal=thermal-engine
+# -> Physical microphone count (controls Fluence beamforming and stereo recording)
+# ro.config.num_mic=3
+# -> Physical proximity sensor count (0 completely disables the proximity sensor during calls!)
+# ro.config.num_proximity=1
+# -> Physical speaker count (1 = mono, 2 = stereo; wrong value breaks mixer routing)
+# ro.config.num_speaker=2
+# -> Vibration motor type (1 = ERM, 2 = LRA / Linear Resonant Actuator)
+# ro.config.motor_type=2
+# -> OEM framework haptic waveform profile
+# ro.config.vibrate_type=1
+# -> Click haptic pulse duration in ms (standard AOSP Vibrator HAL)
+# ro.vibrator.hal.click.duration=8
+# -> Tick haptic pulse duration in ms (fine scroll/keyboard feedback)
+# ro.vibrator.hal.tick.duration=4
+# -> Vendor haptic click duration in ms (Pixel/LRA calibration)
+# ro.vendor.vibrator.hal.click.duration=6
+# -> Vendor haptic heavy-click duration in ms
+# ro.vendor.vibrator.hal.heavyclick.duration=10
+# -> Vendor haptic fine-tick duration in ms
+# ro.vendor.vibrator.hal.tick.duration=4
+# -> Enables dynamic LRA frequency/amplitude modulation in Vendor Vibrator HAL
+# ro.vendor.vibrator.hal.config.dynamic=1
+# -> Frequency shift for long vibration patterns (hardware-calibrated per LRA motor)
+# ro.vendor.vibrator.hal.long.frequency.shift=10
+# -> Drive voltage for long vibrations (wrong voltage can overdrive/damage foreign LRA motors!)
+# ro.vendor.vibrator.hal.long.voltage=161
+# -> Drive voltage for short haptic clicks (device-specific!)
+# ro.vendor.vibrator.hal.short.voltage=161
+# -> Low-power trigger threshold for vibrator driver
+# ro.vendor.vibrator.hal.lptrigger=0
+# -> Waveform shape selector for steady vibrations
+# ro.vendor.vibrator.hal.steady.shape=1
+# -> A/V sync latency offset in ms for Bluetooth A2DP offload (device-specific)
+# persist.vendor.audio.latency_compress_offload_a2dp=200
+# -> A/V sync latency offset in ms for wired headset offload
+# persist.vendor.audio.latency_compress_offload_headset=0
+# -> A/V sync latency offset in ms for internal speaker offload
+# persist.vendor.audio.latency_compress_offload_speaker=0
+# -> A/V sync latency offset in ms for USB-DAC offload
+# persist.vendor.audio.latency_compress_offload_usb=0
+# -> Deep-buffer latency offset in ms for Bluetooth A2DP
+# persist.vendor.audio.latency_deep_buffer_a2dp=0
+# -> Deep-buffer latency offset in ms for wired headset
+# persist.vendor.audio.latency_deep_buffer_headset=20
+# -> Deep-buffer latency offset in ms for internal speakers
+# persist.vendor.audio.latency_deep_buffer_speaker=20
+# -> Deep-buffer latency offset in ms for USB audio
+# persist.vendor.audio.latency_deep_buffer_usb=0
+# -> Audio-coupled haptics sync offset in ms over Bluetooth
+# persist.vendor.audio.latency_media_vibration_a2dp=0
+# -> Audio-coupled haptics sync offset in ms over wired headset
+# persist.vendor.audio.latency_media_vibration_headset=20
+# -> Audio-coupled haptics sync offset in ms over speakers
+# persist.vendor.audio.latency_media_vibration_speaker=20
+# -> Audio-coupled haptics sync offset in ms over USB audio
+# persist.vendor.audio.latency_media_vibration_usb=0
+# -> Enables Google Pixel Hardware Layer for Camera HAL (crashes camera on non-Pixel devices!)
+# persist.camera.google_hwl.enabled=false
+# -> Shared library name of Pixel Camera HWL (present only on Pixel Tensor ROMs)
+# persist.camera.google_hwl.name=libgooglecamerahwl_impl.so
+# -> Lower maximum preview/display resolution for legacy Qualcomm Camera HAL
+# camera.display.lmax=1920x1080
+# -> Upper maximum preview/display resolution for legacy Qualcomm Camera HAL
+# camera.display.umax=3840x2160
+# -> Forces Camera API version in Google portability lib (1 = legacy API1, 2 = modern Camera2 API)
+# camera2.portability.force_api=2
+# -> Disable Hybrid Autofocus when non-zero (0 = keep HAF enabled; 2 previously disabled it!)
+# persist.vendor.camera.af.disablehaf=0
+
+# ==============================================================================
+# 13.E - HARDWARE PROTECTION: SPEAKER, THERMAL & BATTERY VOLTAGE (DAMAGE RISK!) (5)
+# ==============================================================================
+# -> Speaker thermal & excursion protection (NEVER set to false - risk of blown speakers!)
+# persist.speaker.prot.enable=true
+# -> Vendor speaker protection circuit (true prevents coil/diaphragm damage at peak volume)
+# persist.vendor.audio.speaker.prot.enable=true
+# -> Qualcomm SmartPA speaker protection feature (ALWAYS keep true on Smart-Amp devices)
+# vendor.audio.feature.spkr_prot.enable=true
+# -> Disables thermal throttling when set to 1 (keep at 0 to protect SoC and battery from overheating)
+# persist.therm_bal.disallowed=0
+# -> Battery emergency shutoff voltage in millivolts (wrong value causes premature shutdowns or deep discharge)
+# ro.cutoff_voltage_mv=3400
+
+# ==============================================================================
+# 13.F - ADB, USB, RESCUE PARTY, SETUP WIZARD & FACTORY / TEST FLAGS (14)
+# ==============================================================================
+# -> Controls ADB daemon at boot (0 disables USB debugging - fatal during bootloop recovery!)
+# persist.service.adb.enable=1
+# -> Enables extended service debug mode (keep at 0 for daily use)
+# persist.service.debuggable=0
+# -> Active USB gadget functions (charging blocks ADB & file transfer; mtp,adb enables both)
+# persist.sys.usb.config=mtp,adb
+# -> Default USB mode when plugged in without prompt (mtp or none/charging)
+# ro.sys.usb.default.config=mtp
+# -> Enables manufacturer factory USB diagnostic port (0 = normal consumer mode)
+# persist.sys.usb.factory=0
+# -> Disables Android RescueParty (keep false so Android can auto-recover from config/app bootloops)
+# persist.sys.disable_rescue=false
+# -> Enables Android RescueParty emergency bootloop recovery (1 = recommended)
+# persist.sys.enable_rescue=1
+# -> Controls Setup Wizard behavior (OPTIONAL/DISABLED skips forced setup; REQUIRED forces setup)
+# ro.setupwizard.mode=OPTIONAL
+# -> Manufacturer shipping/warehouse mode (true can lock down debugging and developer features)
+# ro.sys.ship_mode=false
+# -> Enables internal manufacturer lab test modes (keep false for daily use)
+# persist.sys.labtest_flag=false
+# -> Xiaomi/OEM CIT hardware diagnostics flag for non-root verification
+# ro.cit.nonrootbuild=true
+# -> Xiaomi/OEM CIT flag for stable build identification
+# ro.cit.stablebuild=true
+# -> Legacy LineageOS/CM su flag (0 = off, 3 = Apps+ADB; obsolete & detectable with Magisk/KSU)
+# persist.sys.root_access=0
+# -> Huawei/EMUI softkey navigation bar toggle (false hides the nav bar on some ROMs)
+# ro.config.hw_navigationbar=true
+
+# ==============================================================================
+# 13.G - MODULE ASSETS, WALLPAPERS, GBOARD THEMES, SOUNDS & CALIBRATION PATHS (24)
+# ==============================================================================
+# -> Default wallpaper path (only enable if the image file is bundled in your module!)
+# dev.defaultwallpaper=/product/media/mars.jpg
+# -> System wallpaper path for Launcher & Lockscreen (missing file results in a black wallpaper)
+# ro.config.wallpaper=/product/media/mars.jpg
+# -> Preloaded Gboard theme ZIP filename (must exist inside themes_dir)
+# ro.com.google.ime.theme_file=mars.zip
+# -> Directory for preinstalled Gboard themes (standard path on Android 11+ is /product/etc/gboard_theme)
+# ro.com.google.ime.themes_dir=/product/etc/gboard_theme
+# -> Directory for preinstalled Gboard language models
+# ro.com.google.ime.system_lm_dir=/product/usr/share/ime/google/d3_lms
+# -> Default ringtone filename (must exist under /product/media/audio/ringtones/)
+# ro.config.ringtone=The_big_adventure.ogg
+# -> Default notification sound (must exist under .../audio/notifications/)
+# ro.config.notification_sound=Popcorn.ogg
+# -> Default alarm alert tone (must exist under .../audio/alarms/)
+# ro.config.alarm_alert=Bright_morning.ogg
+# -> Default calendar reminder tone (OEM-specific)
+# ro.config.calendar_sound=Popcorn.ogg
+# -> Default email notification tone (OEM-specific)
+# ro.config.email_sound=Popcorn.ogg
+# -> Default new-mail notification tone (OEM-specific)
+# ro.config.newmail_sound=Popcorn.ogg
+# -> Default sent-mail tone (OEM-specific)
+# ro.config.sentmail_sound=Popcorn.ogg
+# -> Default MMS notification tone (OEM-specific)
+# ro.config.mms_sound=Popcorn.ogg
+# -> Feedback sound when adjusting media volume (OEM-specific)
+# ro.config.media_sound=media_volume.ogg
+# -> Path to OEM sensor/audio calibration XML (only enable if file exists on device)
+# ro.config.calibration_cad=/vendor/etc/calibration_cad.xml
+# -> Path to Qualcomm CABL configuration XML (Content Adaptive Backlight)
+# config.cabl.path=/vendor/etc/cablconfig.xml
+# -> Path to Qualcomm FOSS display configuration XML
+# config.foss.path=/vendor/etc/fossconfig.xml
+# -> Vendor path to Qualcomm FOSS XML (case-sensitive on Linux!)
+# vendor.display.foss.config_path=/vendor/etc/FOSSConfig.xml
+# -> Calibration file for Qualcomm Assertive Display (sunlight legibility)
+# ro.qcom.ad.calib.data=/vendor/etc/ad_calib.cfg
+# -> Legacy path to HDR Assertive Display calibration file
+# ro.qcom.ad.hdr.calib.data=/vendor/etc/hdr_config.cfg
+# -> Legacy path to SDR Assertive Display calibration file
+# ro.qcom.ad.sdr.calib.data=/vendor/etc/sdr_config.cfg
+# -> Qualcomm HDR tone-mapping XML (panel-specific)
+# ro.qcom.hdr.config=/vendor/etc/hdr_tm_config.xml
+# -> Vendor path to HDR Assertive Display calibration data
+# ro.vendor.display.ad.hdr_calib_data=/vendor/etc/hdr_config.cfg
+# -> Vendor path to SDR Assertive Display calibration data
+# ro.vendor.display.ad.sdr_calib_data=/vendor/etc/sdr_config.cfg
+
+# ==============================================================================
+# 13.H - GRAPHICS PITFALLS, OPTIONAL VISUALS & DEBUG / PROFILING OVERHEAD (15)
+# ==============================================================================
+# -> WARNING: 1 forces extremely slow CPU software OpenGL rendering! Must always be 0
+# persist.sys.force_sw_gles=0
+# -> Layer composition mode (dyn/c2d/mdp instead of forced 'gpu' - forced 'gpu' bypasses power-saving HWC!)
+# debug.composition.type=dyn
+# -> Persistent composition mode (dyn lets Hardware Composer pick the optimal path)
+# persist.sys.composition.type=dyn
+# -> 1 forces ALL layers through GPU instead of HWC -> higher power draw and thermals
+# debug.hwc.force_gpu=0
+# -> EGL VSync swap interval (1 = VSync ON against tearing; 0/-1 causes tearing and heat)
+# debug.egl.swapinterval=1
+# -> 1 latches unfinished GPU frames (cuts latency slightly, but introduces visual glitches/flicker)
+# debug.sf.latch_unsignaled=0
+# -> true continuously records GPU frametime profiling data -> permanent performance penalty
+# debug.hwui.profile=false
+# -> true simulates artificial OLED burn-in shift for developer testing -> shifts status bar icons
+# persist.debug.force_burn_in=false
+# -> true forces global dark mode in all apps (looks neat, but breaks contrast in some third-party apps)
+# debug.hwui.force_dark=false
+# -> 1 disables bootanimation for slightly faster boot (black screen instead of boot logo)
+# debug.sf.nobootanimation=0
+# -> Logs slow SQLite queries above X ms to logcat (100 creates heavy I/O log spam; 0/unset = off)
+# db.log.slow_query_threshold=0
+# -> VERBOSE floods logcat on every launcher rotation; WARN/ERROR saves CPU
+# log.tag.launcher_force_rotate=WARN
+# -> OEM background log notification toggle (true spawns unnecessary log services)
+# persist.service.odm_log.noti=false
+# -> OEM ODM diagnostic log service (false saves RAM and background I/O)
+# persist.service.odm_log.svc=false
+# -> 1 prints Bionic linker warnings for legacy libraries (0 keeps logs clean)
+# ro.bionic.ld.warning=0
+
+# ==============================================================================
+# 13.I - MODEM, MULTI-SIM, PROVISIONING, LEGAL URLS & SAMSUNG KNOX / SECURITY (16)
+# ==============================================================================
+# -> Multi-SIM mode (dsds = Dual-SIM Dual-Standby, ssss = Single-SIM; NEVER force on single-SIM hardware!)
+# persist.vendor.radio.multisim.config=dsds
+# -> Starts radio stack without waiting for SIM card (may delay SIM detection on some modems)
+# persist.vendor.radio.no_wait_for_card=1
+# -> Allows silent SIM PIN access over Bluetooth rSAP (in-car hands-free kits)
+# persist.vendor.radio.sap_silent_pin=1
+# -> Manual network rejection handling for China Telecom networks (carrier-specific)
+# persist.vendor.radio.manual_nw_rej_ct=1
+# -> Enables legacy HIDL radio device service (Android 14+ ROMs use AIDL IRadio)
+# persist.vendor.radio.hidl_dev_service=true
+# -> Default carrier PDN profile name (nxtgenphone was AT&T US; wrong value disrupts mobile data)
+# ro.pdn.profile=internet
+# -> Enables Android Remote Key Provisioning (RKP) for hardware-backed attestation
+# remote_provisioning.enable_rkpd=true
+# -> Google RKP server hostname (only for certified Pixel/GMS builds)
+# remote_provisioning.hostname=remoteprovisioning.googleapis.com
+# -> Legal notice URL shown in System Settings
+# ro.url.legal=https://www.google.com/intl/%s/mobile/android/basic/phone-legal.html
+# -> Privacy policy URL shown in System Settings
+# ro.url.legal.android_privacy=https://www.google.com/intl/%s/mobile/android/basic/privacy.html
+# -> Samsung Knox Active Protection flag (inert on non-Samsung devices or confuses MDM/enterprise apps)
+# ro.config.kap=false
+# -> Samsung KAP default state (Samsung kernels only)
+# ro.config.kap_default_on=false
+# -> Samsung TIMA (TrustZone-based Integrity Measurement Architecture - Samsung only)
+# ro.config.tima=0
+# -> Samsung TIMA version string (Samsung only)
+# ro.config.timaversion=4.0
+# -> Samsung ICCC integrity flag (Samsung only)
+# ro.config.iccc_version=3.0
+# -> Samsung SecureStorage daemon flag (can break Wi-Fi password persistence on non-Samsung ROMs)
+# ro.securestorage.support=false
+
+# ==============================================================================
+# 13.J - LEGACY / PLACEBO PROPS (ANDROID 4-9) & INSTALLER MARKERS (23)
+# ==============================================================================
+# -> Not an Android property! Was a legacy ZIP installer marker from xasp.prop (invalid for resetprop)
+# BACKUP=N
+# -> Samsung Exynos (S.LSI) debug platform flag (irrelevant on Snapdragon/MediaTek/Tensor)
+# debug.slsi_platform=0
+# -> Enables aggressive low-RAM Svelte mode for 512MB/1GB devices (throttles modern smartphones!)
+# ro.boot.svelte=0
+# -> Kernel Samepage Merging (Android 4-6; replaced by ZRAM/MGLRU on modern kernels, wastes CPU)
+# ro.ksm.default=0
+# -> Deprecated Android 4-8 OOM threshold (foreground apps); replaced by PSI LMKD on Android 10+
+# ro.sys.fw.mOomMinFree1=73728
+# -> Deprecated OOM threshold (visible apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree2=92160
+# -> Deprecated OOM threshold (secondary server); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree3=110592
+# -> Deprecated OOM threshold (hidden apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree4=129024
+# -> Deprecated OOM threshold (content providers); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree5=325000
+# -> Deprecated OOM threshold (empty apps); ignored by modern PSI LMKD
+# ro.sys.fw.mOomMinFree6=558304
+# -> Deprecated static DNS1 (ignored by netd since Android 8+; use Private DNS / DoT instead)
+# net.dns1=1.1.1.1
+# -> Deprecated static DNS2 (Cloudflare/Quad9 example; overwritten by modern Android netd)
+# net.dns2=9.9.9.9
+# -> Deprecated wpa_supplicant scan interval in sec (managed by WifiConnectivityManager since Android 9+; 3600 = 1h!)
+# wifi.supplicant_scan_interval=180
+# -> Ancient Android 2-6 power-collapse flag (fully replaced by kernel cpuidle/RPMh on modern SoCs)
+# pm.sleep_mode=1
+# -> Deprecated Android 4-7 ListView scrolling cache flag (no effect in RecyclerView/Jetpack Compose)
+# persist.sys.scrollingcache=3
+# -> Deprecated Dalvik bitmap purging (removed in Android 5 ART; 1 was a classic placebo tweak)
+# persist.sys.purgeable_assets=0
+# -> Deprecated Dalvik flag (replaced by dalvik.vm.dex2oat-threads in ART)
+# persist.sys.dalvik.multithread=true
+# -> Android 2/4 low-RAM color depth reduction (obsolete on modern 32-bit/HDR compositors)
+# persist.sys.use_16bpp_alpha=0
+# -> Android 2/4 alpha channel flag (standard in the framework for over a decade)
+# persist.sys.use_32bpp_alpha=1
+# -> Deprecated 16-bit software dithering (wasted CPU on older displays, obsolete today)
+# persist.sys.use_dithering=0
+# -> Disables JNI debug checks (already 0 by default on user builds)
+# ro.kernel.android.checkjni=0
+# -> Alias for CheckJNI (already 0 by default on user builds)
+# ro.kernel.checkjni=0
+# -> QEMU emulator OpenGL flag (0 = real hardware; unset on physical devices anyway)
+# ro.kernel.qemu.gles=0
+
+# ==============================================================================
+# 13.K - BONUS: PREVIOUSLY EMPTY KEYS (XASP.PROP) & GPU RENDERER FALLBACK (4)
+# ==============================================================================
+# -> Qualcomm MPQ hardware audio decoder (was empty in xasp.prop; true/false depending on QCOM Audio HAL)
+# mpq.audio.decode=true
+# -> Regional network location provider package (was empty in xasp.prop; e.g., com.google.android.gms or leave unset)
+# ro.location.osnlp.region.package=com.google.android.gms
+# -> HWUI renderer fallback for older GPUs (uncomment if skiavk shows visual glitches)
+# debug.hwui.renderer=skiagl
+# -> SurfaceFlinger RenderEngine fallback for older Vulkan drivers
+# debug.renderengine.backend=skiaglthreaded
