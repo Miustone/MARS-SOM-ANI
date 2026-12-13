@@ -31,8 +31,24 @@ ui_print "=================================================="
 # 1. Initialize AROMA-Next-Installer Helper Library (if bundled via ANI / CI)
 # ------------------------------------------------------------------------------
 ANI_ACTIVE=0
-if [ -f "$MODPATH/aroma-mod-lib.sh" ]; then
-    . "$MODPATH/aroma-mod-lib.sh"
+MODLIB_PATH=""
+for _cand in \
+    "$MODPATH/META-INF/com/google/android/aroma-mod-lib.sh" \
+    "$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh" \
+    "$MODPATH/aroma-mod-lib.sh"; do
+    if [ -f "$_cand" ]; then
+        MODLIB_PATH="$_cand"
+        break
+    fi
+done
+if [ -z "$MODLIB_PATH" ] && [ -n "$ZIPFILE" ]; then
+    unzip -oq "$ZIPFILE" "META-INF/com/google/android/aroma-mod-lib.sh" -d "$TMPDIR" 2>/dev/null
+    [ -f "$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh" ] && \
+        MODLIB_PATH="$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh"
+fi
+
+if [ -n "$MODLIB_PATH" ] && [ -f "$MODLIB_PATH" ]; then
+    . "$MODLIB_PATH"
     aroma_run_config_if_needed
     REQ_MODE="${REQ_MODE:-auto}"
     aroma_mod_init "$REQ_MODE" "$MODPATH" 1
